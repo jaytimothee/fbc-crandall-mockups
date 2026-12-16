@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Baptist Crandall — New Website Concepts</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #000;
+    --paper: #fff;
+    --grey: #F2F3F5;
+    --cobalt: #2743FF;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  ::selection { background: var(--cobalt); color: #fff; }
+  body {
+    font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 44px); }
+
+  header { padding: clamp(44px, 7vh, 84px) 0 clamp(28px, 4vh, 48px); }
+  .kicker { font-weight: 600; margin-bottom: 14px; }
+  h1 {
+    font-size: clamp(2.4rem, 6.5vw, 5rem);
+    font-weight: 850;
+    font-stretch: 112%;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    max-width: 18ch;
+  }
+  .intro { margin-top: 22px; font-size: clamp(1.05rem, 1.5vw, 1.2rem); max-width: 58ch; }
+  .mocknote {
+    margin-top: 20px;
+    padding: 14px 18px;
+    background: var(--grey);
+    border-left: 5px solid var(--cobalt);
+    font-size: 0.97rem;
+    max-width: 62ch;
+  }
+  .sig {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 4px 10px;
+    background: var(--grey);
+    font-size: 0.88rem;
+  }
+
+  .howto { background: var(--grey); padding: clamp(24px, 4vh, 40px) 0; }
+  .howto ol {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(16px, 3vw, 40px);
+    counter-reset: step;
+  }
+  .howto li { counter-increment: step; font-size: 1rem; max-width: 34ch; }
+  .howto li::before {
+    content: counter(step);
+    display: block;
+    font-weight: 850;
+    font-stretch: 112%;
+    font-size: 1.9rem;
+    margin-bottom: 4px;
+  }
+  @media (max-width: 680px) { .howto ol { grid-template-columns: 1fr; } }
+
+  .group { padding-top: clamp(36px, 6vh, 64px); }
+  .group > .wrap > h2 {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 800;
+    font-stretch: 108%;
+    letter-spacing: -0.015em;
+  }
+  .group > .wrap > .sub { margin-top: 6px; color: #555; max-width: 62ch; }
+
+  .cards {
+    margin-top: clamp(20px, 3vh, 36px);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(18px, 2.5vw, 32px);
+  }
+  @media (max-width: 900px) { .cards { grid-template-columns: 1fr; max-width: 560px; } }
+
+  .card { text-decoration: none; color: inherit; display: block; border: 2px solid var(--ink); }
+  .card img { display: block; width: 100%; aspect-ratio: 900 / 604; object-fit: cover; border-bottom: 2px solid var(--ink); }
+  .card .body { padding: 16px 18px 20px; }
+  .card .num { font-weight: 600; font-size: 0.9rem; color: #555; }
+  .card h3 {
+    font-size: 1.45rem;
+    font-weight: 800;
+    font-stretch: 108%;
+    letter-spacing: -0.01em;
+    margin-top: 2px;
+  }
+  .card p { margin-top: 6px; font-size: 0.97rem; }
+  .card .open {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 9px 20px;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .card:hover .open, .card:focus-visible .open { background: var(--cobalt); }
+  .card:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+
+  .divider { margin: clamp(40px, 7vh, 72px) 0 0; border-top: 2px solid var(--ink); }
+
+  .sitemap { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; max-width: 900px; }
+  .sitemap .pg {
+    border: 2px solid var(--ink);
+    padding: 10px 16px;
+    font-weight: 700;
+    font-size: 0.98rem;
+  }
+  .sitemap .pg em {
+    display: block;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 0.85rem;
+    color: #555;
+    margin-top: 2px;
+  }
+
+  .shared { padding: clamp(36px, 6vh, 64px) 0 clamp(20px, 4vh, 40px); }
+  .shared h2 { font-size: clamp(1.3rem, 2.4vw, 1.8rem); font-weight: 800; font-stretch: 108%; }
+  .shared ul { margin-top: 16px; list-style: none; display: grid; gap: 10px; max-width: 72ch; }
+  .shared li { padding-left: 22px; position: relative; }
+  .shared li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 10px; height: 10px; background: var(--ink); }
+
+  footer { background: var(--ink); color: var(--paper); padding: 36px 0 52px; margin-top: clamp(32px, 5vh, 56px); }
+  footer .big { font-weight: 850; font-stretch: 112%; font-size: clamp(1.3rem, 2.8vw, 2rem); letter-spacing: -0.015em; }
+  footer .small { margin-top: 10px; font-size: 0.9rem; color: #bbb; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="kicker">First Baptist Crandall</p>
+    <h1>Six looks for the new website.</h1>
+    <p class="intro">Every concept below is a complete homepage you can open and scroll exactly like a real website — ideally on your phone, since that's how most people will find the church. The first three are the earlier, more traditional round. The last three are the new, modern direction.</p>
+    <p class="mocknote">These are design mockups for review — not live websites. Today's photos are placeholders using the church's current pictures (a proper photo session comes with the real build), the modern concepts each propose a fresh logo and identity, and two spaces are reserved for content only the church can give: Pastor Nathan's photo and the story of Janis Evans.</p>
+  </div>
+</header>
+
+<section class="howto" aria-label="How to review">
+  <div class="wrap">
+    <ol>
+      <li><strong>Open each concept</strong> — tap a preview, scroll all the way down, then come back.</li>
+      <li><strong>Notice the feel,</strong> not the details — photos, wording, and the logo are all easy to change later.</li>
+      <li><strong>Reply with what feels like us</strong> — one favourite, or a mix ("the dark one's energy, the green one's warmth").</li>
+    </ol>
+  </div>
+</section>
+
+<section class="group" aria-label="The earlier traditional round">
+  <div class="wrap">
+    <h2>Where we started</h2>
+    <p class="sub">The first round — warmer and heritage-leaning, built from the church's existing look.</p>
+    <div class="cards">
+      <a class="card" href="direction-a-front-porch.html">
+        <img src="previews/direction-a-front-porch.png" alt="Preview of concept 1: the church's front entrance photo with two arched door-shaped buttons">
+        <div class="body">
+          <p class="num">Concept 1</p>
+          <h3>The Front Porch</h3>
+          <p>Small-town warmth — the two invitations built as a pair of arched doors.</p>
+          <span class="sig">Signature idea: two front doors, side by side, equal welcome.</span>
+          <span class="open">Open concept 1</span>
+        </div>
+      </a>
+      <a class="card" href="direction-b-family-table.html">
+        <img src="previews/direction-b-family-table.png" alt="Preview of concept 2: the congregation photo above the headline 'Come as you are. Leave as family.'">
+        <div class="body">
+          <p class="num">Concept 2</p>
+          <h3>The Family Table</h3>
+          <p>People-first and bright — the Mowry Street roadside sign rebuilt as the schedule board.</p>
+          <span class="sig">Signature idea: the sign on Mowry Street, rebuilt on the web.</span>
+          <span class="open">Open concept 2</span>
+        </div>
+      </a>
+      <a class="card" href="direction-c-heritage-harvest.html">
+        <img src="previews/direction-c-heritage-harvest.png" alt="Preview of concept 3: serif headline 'Serving Crandall since 1893' beside a photo of the church lawn">
+        <div class="body">
+          <p class="num">Concept 3</p>
+          <h3>Heritage &amp; Harvest</h3>
+          <p>Editorial storytelling — 1893 to today, told as one continuous line.</p>
+          <span class="sig">Signature idea: 130 years told as one continuous story.</span>
+          <span class="open">Open concept 3</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<section class="group" aria-label="The new direction">
+  <div class="wrap">
+    <h2>The new direction</h2>
+    <p class="sub">Bold, current, designed to stand next to the biggest modern church websites.</p>
+    <div class="cards">
+      <a class="card" href="direction-d-light.html">
+        <img src="previews/direction-d-light.png" alt="Preview of concept 4: huge black headline 'Church, like family.' on white with an electric blue photo">
+        <div class="body">
+          <p class="num">Concept 4</p>
+          <h3>Light</h3>
+          <p>Clean and confident — huge type on white, one electric blue, photography treated like art.</p>
+          <span class="sig">Signature idea: photography as art — one electric blue, nothing extra.</span>
+          <span class="open">Open concept 4</span>
+        </div>
+      </a>
+      <a class="card" href="direction-e-cinematic.html">
+        <img src="previews/direction-e-cinematic.png" alt="Preview of concept 5: towering headline 'Everyone has a seat' over a dark, film-graded photo of the church">
+        <div class="body">
+          <p class="num">Concept 5</p>
+          <h3>Cinematic</h3>
+          <p>Dark and big-energy — "Everyone has a seat." The closest to the large modern churches.</p>
+          <span class="sig">Signature idea: a movie-poster welcome — "Everyone has a seat."</span>
+          <span class="open">Open concept 5</span>
+        </div>
+      </a>
+      <a class="card" href="direction-f-editorial.html">
+        <img src="previews/direction-f-editorial.png" alt="Preview of concept 6: deep green page reading 'You already belong here' with arch-shaped photos">
+        <div class="body">
+          <p class="num">Concept 6</p>
+          <h3>Editorial</h3>
+          <p>Deep green, warm and current — "You already belong here." Modern without losing tenderness.</p>
+          <span class="sig">Signature idea: chapel arches and magazine-grade typography.</span>
+          <span class="open">Open concept 6</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="shared" aria-label="The full site beyond the homepage">
+  <div class="wrap">
+    <h2>Beyond the homepage — the full site</h2>
+    <p class="sub" style="margin-top:6px;color:#555;max-width:62ch;">These concepts show the front door. The finished site carries the same design through every page:</p>
+    <div class="sitemap">
+      <span class="pg">Home</span>
+      <span class="pg">Plan Your Visit <em>what to expect, parking, kids check-in</em></span>
+      <span class="pg">Food Bank <em>Janis's story, dates, volunteer, give</em></span>
+      <span class="pg">Messages <em>every sermon, live stream</em></span>
+      <span class="pg">About <em>our story since 1893, Pastor Nathan, beliefs</em></span>
+      <span class="pg">Ministries <em>kids, youth, men, Celebrate Recovery</em></span>
+      <span class="pg">Give <em>online, text, or in person</em></span>
+      <span class="pg">Prayer <em>a private request straight to the pastor</em></span>
+      <span class="pg">Contact <em>map, directions, office hours</em></span>
+      <span class="pg">En Español <em>planned — a welcome for all of Crandall</em></span>
+    </div>
+  </div>
+</section>
+
+<section class="shared" aria-label="Built into every concept">
+  <div class="wrap">
+    <h2>Built into every concept</h2>
+    <ul>
+      <li>Two front doors on the homepage — Plan a Visit and the Janis Evans Memorial Food Bank — so a first-time guest and a neighbour in need each find their path in seconds.</li>
+      <li>The North Texas Food Bank's 2024 "Emerging Partner of the Year" award, finally on display.</li>
+      <li>Watch-live and latest-message sections wired to the church's real YouTube and Facebook.</li>
+      <li>Real service times and one consistent address and phone number everywhere.</li>
+      <li>Reserved spaces for Pastor Nathan's photo and the story of Janis Evans — content only the church can provide.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="big">First Baptist Crandall</p>
+    <p class="small">400 E Mowry Street, Crandall, TX 75114 · Serving Crandall since 1893 · Design concepts for review — not a live site · December 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>

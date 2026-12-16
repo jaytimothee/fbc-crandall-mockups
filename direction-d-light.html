@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>First Baptist Crandall — Church, like family.</title>
+<meta name="description" content="First Baptist Crandall, TX. Sundays 11:00 AM. Janis Evans Memorial Food Bank, 2nd &amp; 4th Saturdays 10–12. Everyone welcome.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white:#FFFFFF;
+    --black:#000000;
+    --cobalt:#2743FF;
+    --cobalt-soft:#8E9CFF; /* cobalt for text on dark surfaces — AA-compliant */
+    --grey:#F2F3F5;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  ::selection{background:var(--cobalt);color:var(--white)}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Archivo",Helvetica,Arial,sans-serif;
+    font-weight:400;
+    background:var(--white);
+    color:var(--black);
+    font-size:17px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration-color:var(--cobalt);text-decoration-thickness:2px;text-underline-offset:4px}
+  a:hover{color:var(--cobalt)}
+  :focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:2px}
+
+  /* ---------- type system ---------- */
+  .disp{
+    font-stretch:125%;
+    font-weight:900;
+    letter-spacing:-0.02em;
+    line-height:.95;
+  }
+  .disp-md{
+    font-stretch:125%;
+    font-weight:800;
+    letter-spacing:-0.02em;
+    line-height:1;
+  }
+
+  /* ---------- duotone treatment ---------- */
+  figure.duo{position:relative;overflow:hidden;background:var(--black)}
+  figure.duo img{
+    width:100%;height:100%;object-fit:cover;
+    filter:grayscale(1) contrast(1.1);
+  }
+  figure.duo::after{
+    content:"";position:absolute;inset:0;
+    background:var(--cobalt);
+    mix-blend-mode:multiply;
+    pointer-events:none;
+  }
+  /* people stay warm — duotone reserved for architecture */
+  figure.duo.people img{
+    filter:saturate(0.92) contrast(1.06) brightness(1.04);
+  }
+  figure.duo.people::after{
+    background:var(--cobalt);
+    mix-blend-mode:normal;
+    opacity:0;
+  }
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-block;
+    font-family:inherit;font-stretch:110%;font-weight:700;font-size:1rem;
+    padding:.85em 1.9em;border-radius:999px;
+    text-decoration:none;white-space:nowrap;
+    transition:background .18s ease,color .18s ease,border-color .18s ease;
+  }
+  .btn-cobalt{background:var(--cobalt);color:var(--white);border:2px solid var(--cobalt)}
+  .btn-cobalt:hover{background:var(--black);border-color:var(--black);color:var(--white)}
+  .btn-outline{background:transparent;color:var(--black);border:2px solid var(--black)}
+  .btn-outline:hover{background:var(--black);color:var(--white)}
+  .btn-outline-inverse{background:transparent;color:var(--white);border:2px solid var(--white)}
+  .btn-outline-inverse:hover{background:var(--cobalt);border-color:var(--cobalt);color:var(--white)}
+
+  /* ---------- monogram ---------- */
+  .mono{
+    display:inline-flex;align-items:center;
+    font-stretch:125%;font-weight:900;font-size:1.35rem;
+    letter-spacing:-0.01em;line-height:1;
+    text-decoration:none;
+  }
+  .mono .cross{
+    position:relative;display:inline-block;
+    width:.72em;height:.86em;
+    margin:0 .13em;
+    transform:translateY(-.04em);
+  }
+  .mono .cross::before{ /* vertical bar */
+    content:"";position:absolute;left:50%;top:0;
+    width:.17em;height:100%;
+    transform:translateX(-50%);
+    background:var(--cobalt);
+  }
+  .mono .cross::after{ /* horizontal bar */
+    content:"";position:absolute;top:.24em;left:0;
+    width:100%;height:.17em;
+    background:var(--cobalt);
+  }
+  .mono.inverse{color:var(--white)}
+
+  /* ---------- review ribbon ---------- */
+  .ribbon{
+    position:fixed;left:14px;bottom:14px;z-index:90;
+    font-size:.68rem;font-weight:500;letter-spacing:.04em;
+    background:var(--black);color:var(--white);
+    padding:.45em .9em;border-radius:999px;
+    opacity:.78;pointer-events:none;
+  }
+
+  /* ---------- nav ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:80;
+    display:flex;align-items:center;gap:2.2rem;
+    padding:1.1rem 4vw;
+    background:transparent;border-bottom:1px solid transparent;
+    transition:background .25s ease,border-color .25s ease,padding .25s ease;
+  }
+  header.solid{
+    background:var(--white);
+    border-bottom:1px solid rgba(0,0,0,.14);
+    padding-top:.8rem;padding-bottom:.8rem;
+  }
+  nav.primary{display:flex;gap:1.9rem;margin-left:auto}
+  nav.primary a{
+    font-size:.95rem;font-weight:500;text-decoration:none;
+    border-bottom:2px solid transparent;padding-bottom:2px;
+  }
+  nav.primary a:hover{border-bottom-color:var(--cobalt);color:var(--black)}
+  .nav-actions{display:flex;align-items:center;gap:1.4rem;margin-left:1rem}
+  .nav-actions .watch{font-size:.95rem;font-weight:500}
+  .nav-actions .btn{padding:.6em 1.4em;font-size:.9rem}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    overflow:hidden;
+  }
+  .hero-inner{
+    position:relative;z-index:2;
+    padding:9rem 4vw 3.5rem;
+  }
+  .hero-kicker{
+    font-size:.95rem;font-weight:500;margin-bottom:1.6rem;
+    max-width:600px;
+  }
+  .hero-kicker b{font-weight:700}
+  h1.hero-title{
+    font-size:clamp(2.75rem,11vw,9rem);
+    max-width:12ch;
+  }
+  .line{display:block;overflow:hidden}
+  .line > span{display:block;transform:translateY(112%);transition:transform .6s cubic-bezier(.19,.71,.22,1)}
+  .line:nth-of-type(2) > span{transition-delay:.13s}
+  html.loaded .line > span{transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .line > span{transform:none !important;transition:none !important}
+  }
+  .hero figure.hero-photo{
+    position:absolute;z-index:1;
+    top:10svh;right:0;
+    width:min(46vw,640px);
+    aspect-ratio:4/3;
+  }
+  .hero-bar{
+    position:relative;z-index:3;
+    border-top:1px solid var(--black);
+    display:flex;align-items:center;justify-content:space-between;
+    gap:1.5rem;flex-wrap:wrap;
+    padding:1.4rem 4vw;
+    background:var(--white);
+  }
+  .hero-bar .when{font-size:1.02rem;font-weight:500}
+  .hero-bar .when b{font-weight:800;font-stretch:115%}
+  .hero-bar .cta{display:flex;gap:.9rem;flex-wrap:wrap}
+
+  /* ---------- two front doors ---------- */
+  .doors{display:grid;grid-template-columns:1fr 1fr}
+  .door{
+    min-height:78vh;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:6rem 5vw;
+  }
+  .door .rule{width:4.5rem;height:6px;background:var(--cobalt);margin-bottom:2.2rem}
+  .door h2{font-size:clamp(2.6rem,5.2vw,4.6rem);margin-bottom:1.4rem}
+  .door p{font-size:1.15rem;max-width:34ch;margin-bottom:2.4rem}
+  .door-light{background:var(--white);color:var(--black)}
+  .door-dark{background:var(--black);color:var(--white)}
+  .door-dark p b{color:var(--cobalt);font-weight:700;background:var(--white);padding:.05em .3em}
+  .door-light figure.duo{width:min(320px,70%);aspect-ratio:4/3;margin-top:3.2rem}
+  .door-light figcaption,.msg-media figcaption{
+    font-size:.78rem;font-weight:500;margin-top:.6rem;color:var(--black)
+  }
+  .door-light figcaption{position:static}
+
+  /* ---------- latest message ---------- */
+  .message{background:var(--grey);padding:6.5rem 4vw}
+  .message-grid{
+    display:grid;grid-template-columns:1.15fr .85fr;
+    gap:4.5rem;align-items:center;max-width:1400px;margin:0 auto;
+  }
+  .msg-media{display:block;text-decoration:none}
+  .msg-media figure.duo{aspect-ratio:16/9}
+  .msg-media .play{
+    position:absolute;z-index:2;left:50%;top:50%;
+    width:84px;height:84px;border-radius:50%;
+    background:var(--cobalt);
+    transform:translate(-50%,-50%);
+    transition:transform .2s ease;
+  }
+  .msg-media .play::after{
+    content:"";position:absolute;left:55%;top:50%;
+    transform:translate(-50%,-50%);
+    border-left:22px solid var(--white);
+    border-top:14px solid transparent;
+    border-bottom:14px solid transparent;
+  }
+  .msg-media:hover .play{transform:translate(-50%,-50%) scale(1.08)}
+  .msg-body h2{font-size:clamp(2.2rem,4vw,3.4rem);margin-bottom:1rem}
+  .msg-body .title{
+    font-size:1.5rem;font-weight:800;font-stretch:115%;letter-spacing:-0.01em;
+    margin-bottom:1.1rem;
+  }
+  .msg-body p{max-width:38ch;margin-bottom:1.8rem}
+  .msg-body .links{display:flex;gap:1.8rem;flex-wrap:wrap;font-weight:600}
+
+  /* ---------- food bank ---------- */
+  .foodbank{background:var(--black);color:var(--white);padding:7.5rem 4vw 7rem}
+  .foodbank-inner{max-width:1400px;margin:0 auto}
+  .fb-lede{font-size:1.1rem;font-weight:500;max-width:46ch;margin-bottom:2.8rem}
+  .fb-lede em{font-style:normal;color:var(--cobalt);background:var(--white);padding:.03em .28em;font-weight:700}
+  .fb-stat{
+    font-size:clamp(2.9rem,8.6vw,7.6rem);
+    text-transform:uppercase;
+    margin-bottom:.4em;
+  }
+  .fb-stat .co{color:var(--cobalt-soft);-webkit-text-stroke:0;}
+  .fb-facts{
+    display:flex;gap:.9em;flex-wrap:wrap;
+    font-size:clamp(1.15rem,2.1vw,1.6rem);font-weight:700;font-stretch:112%;
+    letter-spacing:-0.01em;
+    margin-bottom:3.4rem;
+  }
+  .fb-facts span + span::before{content:"·";color:var(--cobalt-soft);margin-right:.9rem;font-weight:900}
+  .fb-cred{
+    border-top:4px solid var(--cobalt);
+    max-width:620px;padding-top:1.4rem;margin-bottom:3rem;
+  }
+  .fb-cred .org{font-weight:800;font-stretch:112%;font-size:1.08rem;margin-bottom:.5rem}
+  .fb-cred q{font-style:italic;font-size:1.05rem;color:rgba(255,255,255,.82)}
+  .fb-links{display:flex;gap:2.4rem;flex-wrap:wrap;margin-bottom:3rem}
+  .fb-links a{
+    font-size:clamp(1.3rem,2.4vw,1.9rem);font-weight:800;font-stretch:118%;
+    letter-spacing:-0.01em;color:var(--white);
+    text-decoration-color:var(--cobalt-soft);text-decoration-thickness:4px;
+  }
+  .fb-links a:hover{color:var(--cobalt-soft)}
+  .fb-honest{font-size:.92rem;color:rgba(255,255,255,.66)}
+
+  /* ---------- times & place ---------- */
+  .times{padding:7.5rem 4vw 6rem}
+  .times-inner{max-width:1400px;margin:0 auto}
+  .times h2{font-size:clamp(2.2rem,4vw,3.4rem);margin-bottom:3.5rem}
+  .times-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;
+    border-top:1px solid var(--black);padding-top:3rem;
+  }
+  .times-col h3{
+    font-size:clamp(1.7rem,2.8vw,2.5rem);
+    font-stretch:122%;font-weight:800;letter-spacing:-0.02em;line-height:1;
+    margin-bottom:1.2rem;
+  }
+  .times-col ul{list-style:none}
+  .times-col li{padding:.45rem 0;font-size:1.05rem;border-bottom:1px solid rgba(0,0,0,.12)}
+  .times-col li b{font-weight:700}
+  .times-col li .co{color:var(--cobalt);font-weight:700}
+  .times-foot{
+    display:flex;gap:2.2rem;flex-wrap:wrap;align-items:baseline;
+    margin-top:3.5rem;font-size:1.05rem;font-weight:500;
+  }
+  .times-foot .addr{font-weight:700}
+
+  /* ---------- pastor ---------- */
+  .pastor{padding:8rem 4vw;text-align:center}
+  .pastor blockquote{
+    font-size:clamp(1.6rem,3.4vw,2.7rem);
+    font-stretch:118%;font-weight:700;letter-spacing:-0.015em;line-height:1.18;
+    max-width:24ch;margin:0 auto 2rem;
+  }
+  .pastor blockquote .co{color:var(--cobalt)}
+  .pastor cite{font-style:normal;font-size:1rem;font-weight:500;display:block;margin-bottom:1.6rem}
+  .pastor cite b{font-weight:800}
+  .chip{
+    display:inline-block;font-size:.75rem;font-weight:500;
+    border:1.5px dashed var(--black);border-radius:999px;
+    padding:.4em 1em;opacity:.6;
+  }
+
+  /* ---------- footer ---------- */
+  footer{background:var(--black);color:var(--white);padding:6rem 4vw 3rem}
+  .foot-inner{max-width:1400px;margin:0 auto}
+  footer .mono{font-size:1.6rem;margin-bottom:1.8rem}
+  .wordmark{
+    font-size:clamp(2.3rem,7.2vw,6.2rem);
+    margin-bottom:4rem;
+    text-transform:uppercase;
+  }
+  .foot-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;
+    border-top:1px solid rgba(255,255,255,.22);padding-top:2.8rem;
+    font-size:.98rem;
+  }
+  .foot-grid h3{
+    font-size:.85rem;font-weight:700;font-stretch:115%;
+    color:var(--cobalt-soft);margin-bottom:1rem;
+  }
+  .foot-grid p,.foot-grid li{color:rgba(255,255,255,.85);line-height:1.8}
+  .foot-grid ul{list-style:none}
+  .foot-grid a{color:var(--white)}
+  .foot-base{
+    display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;
+    margin-top:4rem;font-size:.78rem;color:rgba(255,255,255,.55);
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:980px){
+    nav.primary{display:none}
+    .hero figure.hero-photo{width:56vw;top:14svh}
+    .message-grid{grid-template-columns:1fr;gap:2.5rem}
+    .times-grid,.foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:680px){
+    .nav-actions .watch{display:none}
+    .hero{min-height:auto}
+    .hero-inner{order:-1;padding-top:7.5rem;padding-bottom:2.5rem}
+    .hero figure.hero-photo{position:relative;top:auto;width:92%;margin:0 0 0 8%;aspect-ratio:3/2}
+    .hero-bar{flex-direction:column;align-items:flex-start;margin-top:2.5rem}
+    .hero-bar .cta{width:100%}
+    .doors{grid-template-columns:1fr}
+    .door{min-height:0;padding:5rem 7vw}
+    .times-grid,.foot-grid{grid-template-columns:1fr}
+    .msg-media .play{width:62px;height:62px}
+    .msg-media .play::after{border-left-width:16px;border-top-width:10px;border-bottom-width:10px}
+  }
+</style>
+<noscript><style>.line > span{transform:none}</style></noscript>
+</head>
+<body>
+
+<p class="ribbon">Concept D · Light · mockup for review</p>
+
+<header id="top">
+  <a class="mono" href="#top" aria-label="First Baptist Crandall home">FB<span class="cross" aria-hidden="true"></span>C</a>
+  <nav class="primary" aria-label="Primary">
+    <a href="#doors">About</a>
+    <a href="#foodbank">Food Bank</a>
+    <a href="#messages">Messages</a>
+    <a href="#times">Ministries</a>
+  </nav>
+  <div class="nav-actions">
+    <a class="watch" href="https://www.facebook.com/firstbaptistcrandall">Watch live</a>
+    <a class="btn btn-cobalt" href="#times">Plan a visit</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- 1 · HERO -->
+  <section class="hero" aria-label="Welcome">
+    <figure class="duo people hero-photo">
+      <img src="assets/image0-2-1024x768.jpeg" alt="The First Baptist Crandall congregation gathered for worship — kids, parents, and grandparents together">
+    </figure>
+    <div class="hero-inner">
+      <p class="hero-kicker"><b>First Baptist Crandall</b> · since 1893 · in the middle of one of America's fastest-growing towns</p>
+      <h1 class="hero-title disp">
+        <span class="line"><span>Church,</span></span>
+        <span class="line"><span>like family.</span></span>
+      </h1>
+    </div>
+    <div class="hero-bar">
+      <p class="when"><b>Sundays 11:00</b> · 400 E Mowry St, Crandall</p>
+      <div class="cta">
+        <a class="btn btn-cobalt" href="#times">Plan a visit</a>
+        <a class="btn btn-outline" href="#foodbank">Food Bank Saturdays</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · TWO FRONT DOORS -->
+  <section class="doors" id="doors" aria-label="Two ways in">
+    <div class="door door-light">
+      <span class="rule" aria-hidden="true"></span>
+      <h2 class="disp">New here?</h2>
+      <p>Come as you are — jeans are fine and kids are everywhere. Sunday School at 9:45, worship at 11, and someone at the door who's glad you came.</p>
+      <div><a class="btn btn-cobalt" href="#times">Plan your visit</a></div>
+      <figure class="duo">
+        <img src="assets/Photo-of-church-outside-1-1024x768.jpg" alt="The brick church building and steeple of First Baptist Crandall under a clear sky">
+      </figure>
+      <figcaption>400 E Mowry St — look for the steeple.</figcaption>
+    </div>
+    <div class="door door-dark">
+      <span class="rule" aria-hidden="true"></span>
+      <h2 class="disp">Need groceries?</h2>
+      <p>2nd &amp; 4th Saturdays, 10–12. <b>Free.</b> No paperwork. Everyone.</p>
+      <div><a class="btn btn-outline-inverse" href="#foodbank">Food Bank</a></div>
+    </div>
+  </section>
+
+  <!-- 3 · LATEST MESSAGE -->
+  <section class="message" id="messages" aria-label="Latest message">
+    <div class="message-grid">
+      <a class="msg-media" href="https://www.youtube.com/@FirstBaptistChurchCrandall" aria-label="Watch the latest message on YouTube">
+        <figure class="duo">
+          <img src="https://img.youtube.com/vi/C2MZESNfXkY/maxresdefault.jpg" alt="Still frame from the latest Sunday morning message at First Baptist Crandall">
+          <span class="play" aria-hidden="true"></span>
+        </figure>
+      </a>
+      <div class="msg-body">
+        <h2 class="disp">Latest message</h2>
+        <p class="title">Ephesians — Sunday Morning</p>
+        <p>New messages every week. Live on Facebook, Sundays 6&nbsp;PM — or catch up any time on YouTube.</p>
+        <p class="links">
+          <a href="https://www.youtube.com/@FirstBaptistChurchCrandall">Watch on YouTube</a>
+          <a href="https://www.facebook.com/firstbaptistcrandall">Live on Facebook</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · FOOD BANK -->
+  <section class="foodbank" id="foodbank" aria-label="Janis Evans Memorial Food Bank">
+    <div class="foodbank-inner">
+      <p class="fb-lede">The <em>Janis Evans Memorial Food Bank</em> — free groceries for anyone in Kaufman County who needs them.</p>
+      <h2 class="fb-stat disp">2nd &amp; 4th<br>Saturdays</h2>
+      <p class="fb-facts">
+        <span>10 AM–12 PM</span><span>Free groceries</span><span>No paperwork</span><span>Everyone welcome</span>
+      </p>
+      <div class="fb-cred">
+        <p class="org">North Texas Food Bank · 2024 Emerging Partner of the Year, Kaufman County</p>
+        <q>Their volunteers consistently greet community members warmly.</q>
+      </div>
+      <nav class="fb-links" aria-label="Food bank actions">
+        <a href="#times">Get food</a>
+        <a href="#times">Volunteer</a>
+        <a href="#times">Give</a>
+      </nav>
+      <p class="fb-honest">Named for Janis Evans — her story is coming here soon.</p>
+    </div>
+  </section>
+
+  <!-- 5 · TIMES & PLACE -->
+  <section class="times" id="times" aria-label="Times and place">
+    <div class="times-inner">
+      <h2 class="disp">One address,<br>three open doors.</h2>
+      <div class="times-grid">
+        <div class="times-col">
+          <h3>Sundays</h3>
+          <ul>
+            <li><b>9:45</b> — Sunday School, all ages</li>
+            <li><b>11:00</b> — Worship</li>
+            <li><b>6:00 PM</b> — <span class="co">Live on Facebook</span></li>
+          </ul>
+        </div>
+        <div class="times-col">
+          <h3>Wednesdays</h3>
+          <ul>
+            <li><b>6:30</b> — Worship</li>
+            <li><b>6:30</b> — Youth, 7th–12th grade</li>
+            <li><b>6:30</b> — Kids, K–6</li>
+          </ul>
+        </div>
+        <div class="times-col">
+          <h3>Saturdays</h3>
+          <ul>
+            <li><b>2nd &amp; 4th</b> of each month</li>
+            <li><b>10–12</b> — Food bank</li>
+            <li><span class="co">Free · no paperwork</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="times-foot">
+        <span class="addr">400 E Mowry St, Crandall, TX 75114</span>
+        <a href="https://maps.google.com/?q=400+E+Mowry+St+Crandall+TX">Get directions</a>
+        <a href="tel:9724723966">972-472-3966</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- 6 · PASTOR -->
+  <section class="pastor" aria-label="A word from our pastor">
+    <blockquote>&ldquo;We're a church where nobody walks alone — and <span class="co">nobody in our town goes hungry</span>.&rdquo;</blockquote>
+    <cite><b>Nathan Hartfield</b>, Pastor</cite>
+    <span class="chip">pastor photo TBD</span>
+  </section>
+
+</main>
+
+<!-- 7 · FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <span class="mono inverse" aria-hidden="true">FB<span class="cross"></span>C</span>
+    <p class="wordmark disp">First Baptist Crandall</p>
+    <div class="foot-grid">
+      <div>
+        <h3>Visit</h3>
+        <p>400 E Mowry St<br>Crandall, TX 75114<br><a href="tel:9724723966">972-472-3966</a></p>
+      </div>
+      <div>
+        <h3>Gather</h3>
+        <ul>
+          <li>Sundays — 9:45 &amp; 11:00</li>
+          <li>Wednesdays — 6:30 PM</li>
+          <li>Food bank — 2nd &amp; 4th Sat, 10–12</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Watch</h3>
+        <ul>
+          <li><a href="https://www.facebook.com/firstbaptistcrandall">Facebook — live Sundays 6 PM</a></li>
+          <li><a href="https://www.youtube.com/@FirstBaptistChurchCrandall">YouTube — @FirstBaptistChurchCrandall</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>Founded 1893 · Crandall, Texas</span>
+      <span>A Baptist Missionary Association church.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var header = document.querySelector('header');
+    function onScroll(){ header.classList.toggle('solid', window.scrollY > 24); }
+    window.addEventListener('scroll', onScroll, {passive:true});
+    onScroll();
+    requestAnimationFrame(function(){
+      document.documentElement.classList.add('loaded');
+    });
+  })();
+</script>
+
+</body>
+</html>

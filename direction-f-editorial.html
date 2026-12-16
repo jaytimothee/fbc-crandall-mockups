@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>First Baptist Crandall — You already belong here</title>
+<meta name="description" content="A church family in Crandall, Texas. Sundays at 11. Food bank 2nd & 4th Saturdays. Two front doors, one house.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #0C2B1F;
+    --bone: #F5F3EE;
+    --ink: #142019;
+    --moss: #DCE4DC;
+    --apricot: #FFB27A;
+    --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+    --serif: "Instrument Serif", Georgia, serif;
+    --grade: saturate(0.85) contrast(1.05) brightness(1.02) sepia(0.12);
+    --arch: 50% 50% 0 0 / 28% 28% 0 0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    font-weight: 400;
+    background: var(--bone);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  em, .it { font-family: var(--serif); font-style: italic; font-weight: 400; }
+
+  img { display: block; max-width: 100%; }
+
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--apricot);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* ---------- review tag ---------- */
+  .review-tag {
+    position: fixed;
+    bottom: 1rem;
+    left: 1rem;
+    z-index: 90;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    background: var(--ink);
+    color: var(--bone);
+    padding: 0.35rem 0.75rem;
+    border-radius: 99px;
+    opacity: 0.85;
+    pointer-events: none;
+  }
+
+  /* ---------- nav ---------- */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 0.85rem clamp(1.25rem, 4vw, 3.5rem);
+    background: var(--forest);
+    color: var(--bone);
+    transition: background-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
+  }
+  .nav.scrolled {
+    background: rgba(245, 243, 238, 0.82);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    color: var(--ink);
+    box-shadow: 0 1px 0 rgba(20, 32, 25, 0.08);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    text-decoration: none;
+    color: inherit;
+  }
+  .brand-tile {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.75rem;
+    background: var(--bone);
+    color: var(--forest);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: -0.02em;
+    border-radius: 50% 50% 4px 4px / 42% 42% 4px 4px;
+    padding-top: 0.3rem;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+  .nav.scrolled .brand-tile { background: var(--forest); color: var(--bone); }
+  .wordmark {
+    font-size: 1.02rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .wordmark em { font-size: 1.08em; }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2.5vw, 2.25rem);
+    list-style: none;
+  }
+  .nav-links a {
+    color: inherit;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+  .nav-links a:hover { color: var(--apricot); }
+  .nav.scrolled .nav-links a:hover { color: var(--forest); text-decoration: underline; text-decoration-color: var(--apricot); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+  .btn-ring {
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: inherit;
+    text-decoration: none;
+    border: 1.5px solid var(--apricot);
+    border-radius: 99px;
+    padding: 0.5rem 1.2rem;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  .btn-ring:hover { background: var(--apricot); color: var(--forest); }
+
+  /* ---------- buttons ---------- */
+  .btn {
+    display: inline-block;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 99px;
+    padding: 0.85rem 1.9rem;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  }
+  .btn-bone { background: var(--bone); color: var(--forest); border: 1.5px solid var(--bone); }
+  .btn-bone:hover { background: var(--apricot); border-color: var(--apricot); }
+  .btn-bone-outline { background: transparent; color: var(--bone); border: 1.5px solid rgba(245, 243, 238, 0.55); }
+  .btn-bone-outline:hover { border-color: var(--apricot); color: var(--apricot); }
+  .btn-forest { background: var(--forest); color: var(--bone); border: 1.5px solid var(--forest); }
+  .btn-forest:hover { background: var(--apricot); border-color: var(--apricot); color: var(--forest); }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative;
+    background: var(--forest);
+    color: var(--bone);
+    min-height: 92svh;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    padding: clamp(3rem, 7vh, 6rem) clamp(1.25rem, 4vw, 3.5rem) clamp(3rem, 6vh, 5rem);
+  }
+  .hero-copy { max-width: 42ch; padding-bottom: 4rem; }
+  .display {
+    font-size: clamp(3rem, 9vw, 7.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+  }
+  .display em { font-weight: 400; letter-spacing: -0.015em; }
+  .hero-sub {
+    font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+    margin-top: 1.75rem;
+    color: rgba(245, 243, 238, 0.85);
+    max-width: 38ch;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem; }
+
+  .hero-prints { position: relative; height: 100%; min-height: 30rem; }
+  .print {
+    position: absolute;
+    overflow: hidden;
+    border-radius: var(--arch);
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    translate: 0 20px;
+  }
+  .print img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: var(--grade);
+  }
+  .print-a {
+    width: clamp(13rem, 21vw, 20rem);
+    aspect-ratio: 5 / 7;
+    right: 50%;
+    bottom: -2.5rem;
+    rotate: -1.5deg;
+    z-index: 2;
+  }
+  .print-b {
+    width: clamp(14rem, 24vw, 23rem);
+    aspect-ratio: 5 / 7.4;
+    right: 0;
+    bottom: -6.5rem;
+    rotate: 1.5deg;
+  }
+  .nowrap { white-space: nowrap; }
+  body.loaded .print {
+    opacity: 1;
+    translate: 0 0;
+    transition: opacity 0.9s ease, translate 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  body.loaded .print-b { transition-delay: 0.18s; }
+  @media (prefers-reduced-motion: reduce) {
+    .print, body.loaded .print { opacity: 1; translate: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ---------- intro editorial ---------- */
+  .intro {
+    background: var(--bone);
+    padding: clamp(9rem, 16vh, 13rem) clamp(1.25rem, 4vw, 3.5rem) clamp(5rem, 10vh, 8rem);
+  }
+  .intro-inner { max-width: 58ch; margin-left: clamp(0rem, 8vw, 9rem); }
+  .intro p {
+    font-size: 1.35rem;
+    line-height: 1.65;
+  }
+  .intro .it { font-size: 1.12em; }
+  .intro-since {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: rgba(20, 32, 25, 0.6);
+    margin-bottom: 1.5rem;
+  }
+
+  /* ---------- two doors ---------- */
+  .doors {
+    background: var(--bone);
+    padding: 0 clamp(1.25rem, 4vw, 3.5rem) clamp(6rem, 12vh, 10rem);
+    display: grid;
+    grid-template-columns: minmax(0, 6.2fr) minmax(0, 5.8fr);
+    align-items: start;
+  }
+  .door {
+    padding: clamp(2.25rem, 4vw, 3.5rem);
+  }
+  .door h2 {
+    font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+  }
+  .door h2 em { font-weight: 400; }
+  .door-list { list-style: none; display: grid; gap: 0.6rem; margin-bottom: 2.25rem; }
+  .door-list li { font-size: 1.08rem; }
+  .door-forest {
+    background: var(--forest);
+    color: var(--bone);
+    border-radius: 50% 50% 28px 28px / 16% 16% 28px 28px;
+    padding-top: clamp(3.5rem, 6vw, 5.5rem);
+    z-index: 1;
+  }
+  .door-forest .door-list li { color: rgba(245, 243, 238, 0.88); }
+  .door-bone {
+    position: relative;
+    z-index: 2;
+    background: var(--bone);
+    border: 2.5px solid var(--moss);
+    border-radius: 28px;
+    margin-left: -3rem;
+    margin-top: clamp(4rem, 9vw, 8rem);
+  }
+  .door-bone .door-list li { color: rgba(20, 32, 25, 0.82); }
+
+  /* ---------- food bank / moss band ---------- */
+  .foodbank {
+    background: var(--moss);
+    padding: clamp(5rem, 10vh, 8rem) clamp(1.25rem, 4vw, 3.5rem);
+    display: grid;
+    grid-template-columns: minmax(0, 4.5fr) minmax(0, 7.5fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: center;
+  }
+  .fb-photo {
+    overflow: hidden;
+    border-radius: var(--arch);
+    rotate: -1deg;
+    max-width: 24rem;
+    aspect-ratio: 5 / 6.6;
+    justify-self: end;
+  }
+  .fb-photo img { width: 100%; height: 100%; object-fit: cover; filter: var(--grade); }
+  .fb-copy h2 {
+    font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+    max-width: 16ch;
+  }
+  .fb-copy h2 em { font-weight: 400; }
+  .fb-copy > p { max-width: 54ch; margin-top: 1.25rem; font-size: 1.1rem; }
+  .pullquote {
+    border: 0;
+    margin: 2.25rem 0 0;
+    max-width: 24ch;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.6rem, 2.8vw, 2.3rem);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  .citation {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    color: rgba(20, 32, 25, 0.68);
+    max-width: 48ch;
+  }
+  .fb-links { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2.25rem; align-items: center; }
+  .fb-links .link-plain {
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--apricot);
+    text-decoration-thickness: 2.5px;
+    text-underline-offset: 0.35em;
+  }
+  .fb-links .link-plain:hover { color: var(--forest); text-decoration-thickness: 4px; }
+  .fb-honest { margin-top: 2rem; font-size: 0.92rem; color: rgba(20, 32, 25, 0.6); font-style: normal; }
+
+  /* ---------- latest message ---------- */
+  .message {
+    background: var(--bone);
+    padding: clamp(5rem, 10vh, 8rem) clamp(1.25rem, 4vw, 3.5rem);
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: end;
+  }
+  .msg-thumb {
+    display: block;
+    overflow: hidden;
+    border-radius: 24px;
+  }
+  .msg-thumb img { width: 100%; filter: var(--grade); aspect-ratio: 16/9; object-fit: cover; }
+  .msg-thumb:hover img { filter: var(--grade) brightness(1.08); }
+  .message h2 {
+    font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+  }
+  .message h2 em { font-weight: 400; }
+  .message-copy p { margin-top: 1.25rem; font-size: 1.1rem; max-width: 32ch; color: rgba(20, 32, 25, 0.78); }
+  .message-copy .link-plain {
+    display: inline-block;
+    margin-top: 1.5rem;
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--apricot);
+    text-decoration-thickness: 2.5px;
+    text-underline-offset: 0.35em;
+  }
+  .message-copy .link-plain:hover { text-decoration-thickness: 4px; }
+
+  /* ---------- rhythm ---------- */
+  .rhythm {
+    background: var(--bone);
+    border-top: 1.5px solid var(--moss);
+    padding: clamp(4rem, 9vh, 7rem) clamp(1.25rem, 4vw, 3.5rem);
+  }
+  .rhythm-line {
+    font-size: clamp(1.5rem, 3.6vw, 3rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    max-width: 32ch;
+  }
+  .rhythm-line .dot { color: var(--apricot); font-weight: 700; padding: 0 0.35em; }
+  .rhythm-line .it { font-size: 1.06em; }
+  .rhythm-meta {
+    margin-top: 2rem;
+    font-size: 1.05rem;
+    color: rgba(20, 32, 25, 0.75);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.75rem;
+    align-items: baseline;
+  }
+  .rhythm-meta a {
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--apricot);
+    text-decoration-thickness: 2.5px;
+    text-underline-offset: 0.35em;
+  }
+  .rhythm-meta a:hover { text-decoration-thickness: 4px; }
+
+  /* ---------- pastor ---------- */
+  .pastor {
+    background: var(--forest);
+    color: var(--bone);
+    padding: clamp(5rem, 11vh, 9rem) clamp(1.25rem, 4vw, 3.5rem);
+  }
+  .pastor-inner { max-width: 62rem; margin: 0 auto; }
+  .pastor blockquote {
+    font-size: clamp(1.75rem, 3.6vw, 3rem);
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    max-width: 26ch;
+  }
+  .pastor blockquote em { font-weight: 400; font-size: 1.05em; }
+  .pastor-sig {
+    margin-top: 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+  .pastor-name { font-size: 1.05rem; }
+  .pastor-name strong { font-weight: 700; }
+  .chip-tbd {
+    font-size: 0.8rem;
+    color: rgba(245, 243, 238, 0.7);
+    border: 1.5px dashed rgba(245, 243, 238, 0.4);
+    border-radius: 99px;
+    padding: 0.35rem 0.9rem;
+  }
+
+  /* ---------- footer ---------- */
+  .footer {
+    background: var(--forest);
+    color: var(--bone);
+    border-top: 1px solid rgba(245, 243, 238, 0.14);
+    padding: clamp(4rem, 8vh, 6rem) clamp(1.25rem, 4vw, 3.5rem) 3rem;
+  }
+  .footer-mark {
+    font-size: clamp(2.4rem, 6.5vw, 5.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+    max-width: 14ch;
+  }
+  .footer-mark em { font-weight: 400; }
+  .footer-cols {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem 5rem;
+    margin-top: 3.5rem;
+  }
+  .footer-cols p { font-size: 1rem; color: rgba(245, 243, 238, 0.85); }
+  .footer-cols a { color: var(--bone); font-weight: 500; text-decoration: underline; text-decoration-color: var(--apricot); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+  .footer-cols a:hover { color: var(--apricot); }
+  .footer-base {
+    margin-top: 3.5rem;
+    font-size: 0.9rem;
+    color: rgba(245, 243, 238, 0.6);
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 960px) {
+    .nav-links li.hide-md { display: none; }
+    .hero {
+      grid-template-columns: 1fr;
+      min-height: auto;
+      padding-bottom: 0;
+    }
+    .hero-copy { padding-bottom: 1rem; }
+    .hero-prints {
+      min-height: 0;
+      height: auto;
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-end;
+      justify-content: center;
+      margin-top: 2.5rem;
+      margin-bottom: -4rem;
+    }
+    .print { position: static; }
+    .print-a { width: min(40vw, 15rem); margin-bottom: 2rem; }
+    .print-b { width: min(44vw, 17rem); }
+    .intro { padding-top: 8rem; }
+    .intro-inner { margin-left: 0; }
+    .doors { grid-template-columns: 1fr; gap: 1.5rem; }
+    .door-bone { margin-left: 0; margin-top: 0; }
+    .foodbank { grid-template-columns: 1fr; }
+    .fb-photo { justify-self: start; max-width: 20rem; }
+    .message { grid-template-columns: 1fr; }
+    .message-copy { order: -1; }
+  }
+  @media (max-width: 560px) {
+    .wordmark { display: none; }
+    .nav-links { gap: 0.9rem; }
+    .nav-links li.hide-sm { display: none; }
+    .intro p { font-size: 1.2rem; }
+    .hero-actions .btn { padding: 0.8rem 1.4rem; font-size: 0.95rem; }
+  }
+</style>
+</head>
+<body id="top">
+
+<p class="review-tag">Concept F · Editorial · mockup</p>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top">
+    <span class="brand-tile" aria-hidden="true">fbc</span>
+    <span class="wordmark">first <em>baptist</em> crandall</span>
+  </a>
+  <nav aria-label="Main">
+    <ul class="nav-links">
+      <li class="hide-md"><a href="#doors">About</a></li>
+      <li><a href="#foodbank">Food Bank</a></li>
+      <li class="hide-md"><a href="#message">Messages</a></li>
+      <li class="hide-md"><a href="#rhythm">Ministries</a></li>
+      <li><a class="btn-ring" href="#doors">Plan a visit</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-label="Welcome">
+    <div class="hero-copy">
+      <h1 class="display">You already <em>belong</em> here.</h1>
+      <p class="hero-sub">A church family in Crandall, Texas — <span class="nowrap">Sundays at 11.</span></p>
+      <div class="hero-actions">
+        <a class="btn btn-bone" href="#doors">Plan a visit</a>
+        <a class="btn btn-bone-outline" href="#foodbank">Food Bank Saturdays</a>
+      </div>
+    </div>
+    <div class="hero-prints" aria-hidden="false">
+      <figure class="print print-a">
+        <img src="assets/image0-2-1024x768.jpeg" alt="The First Baptist Crandall congregation gathered together in the gym">
+      </figure>
+      <figure class="print print-b">
+        <img src="assets/Photo-of-church-outside-1-1024x768.jpg" alt="The brick church building and steeple against a Texas sky">
+      </figure>
+    </div>
+  </section>
+
+  <section class="intro" aria-label="Who we are">
+    <div class="intro-inner">
+      <span class="intro-since">First Baptist Crandall, since 1893</span>
+      <p>Since 1893 this corner of Mowry Street has been a place where Crandall gathers. On Sundays the sanctuary fills with worship. On the 2nd and 4th Saturdays, the gym fills with groceries and neighbors. <span class="it">Two front doors. One house.</span> Both are yours.</p>
+    </div>
+  </section>
+
+  <section class="doors" id="doors" aria-label="Two front doors">
+    <article class="door door-forest">
+      <h2>New <em>here</em>?</h2>
+      <ul class="door-list">
+        <li>Sundays — Sunday School at 9:45, worship at 11.</li>
+        <li>Wednesdays at 6:30 — worship, youth for 7th–12th grade, and kids K–6.</li>
+        <li>Come as you are. Someone will save you a seat.</li>
+      </ul>
+      <a class="btn btn-bone" href="#rhythm">Plan your visit</a>
+    </article>
+    <article class="door door-bone">
+      <h2>Need <em>groceries</em>?</h2>
+      <ul class="door-list">
+        <li>2nd &amp; 4th Saturdays, 10 AM–12 PM.</li>
+        <li>Free groceries. No paperwork.</li>
+        <li>Everyone welcome.</li>
+      </ul>
+      <a class="btn btn-forest" href="#foodbank">Food bank</a>
+    </article>
+  </section>
+
+  <section class="foodbank" id="foodbank" aria-label="Janis Evans Memorial Food Bank">
+    <figure class="fb-photo">
+      <img src="assets/church-pic-1024x847.jpg" alt="The sanctuary at First Baptist Crandall — the same house that opens its gym on Saturdays">
+    </figure>
+    <div class="fb-copy">
+      <h2>The other front <em>door</em></h2>
+      <p>The Janis Evans Memorial Food Bank opens the gym on the 2nd and 4th Saturdays of every month, 10 AM to 12 PM. Free groceries, no paperwork, everyone welcome — neighbors helping neighbors, the way this town has always worked.</p>
+      <blockquote class="pullquote">
+        <p>“Their volunteers consistently greet community members warmly.”</p>
+      </blockquote>
+      <p class="citation">2024 Emerging Partner of the Year, Kaufman County — North Texas Food Bank</p>
+      <div class="fb-links">
+        <a class="link-plain" href="#rhythm">Get food</a>
+        <a class="link-plain" href="#rhythm">Volunteer</a>
+        <a class="link-plain" href="#rhythm">Give</a>
+      </div>
+      <p class="fb-honest">Named for Janis Evans. Her story will be told here.</p>
+    </div>
+  </section>
+
+  <section class="message" id="message" aria-label="Latest message">
+    <a class="msg-thumb" href="https://www.youtube.com/@FirstBaptistChurchCrandall">
+      <img src="https://img.youtube.com/vi/C2MZESNfXkY/maxresdefault.jpg" alt="Watch the latest sermon from First Baptist Crandall on YouTube">
+    </a>
+    <div class="message-copy">
+      <h2>The latest <em>message</em></h2>
+      <p>New every Sunday · live on Facebook at 6 PM.</p>
+      <a class="link-plain" href="https://www.youtube.com/@FirstBaptistChurchCrandall">Watch on YouTube</a>
+    </div>
+  </section>
+
+  <section class="rhythm" id="rhythm" aria-label="Weekly schedule">
+    <p class="rhythm-line">
+      <span class="it">Sundays</span> 9:45 + 11:00<span class="dot" aria-hidden="true">·</span><span class="it">Wednesdays</span> 6:30<span class="dot" aria-hidden="true">·</span><span class="it">Saturdays</span> (2nd &amp; 4th) 10–12
+    </p>
+    <div class="rhythm-meta">
+      <span>400 E Mowry St, Crandall TX 75114</span>
+      <a href="tel:9724723966">972-472-3966</a>
+      <a href="https://maps.google.com/?q=400+E+Mowry+St+Crandall+TX">Get directions</a>
+    </div>
+  </section>
+
+  <section class="pastor" aria-label="A note from the pastor">
+    <div class="pastor-inner">
+      <blockquote>
+        <p>“We’re a church where nobody walks <em>alone</em> — and nobody in our town goes hungry. Come sit with us.”</p>
+      </blockquote>
+      <div class="pastor-sig">
+        <p class="pastor-name"><strong>Nathan Hartfield</strong>, Pastor</p>
+        <span class="chip-tbd">portrait TBD</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p class="footer-mark">first <em>baptist</em> crandall</p>
+  <div class="footer-cols">
+    <p>400 E Mowry St, Crandall TX 75114<br>
+      <a href="tel:9724723966">972-472-3966</a></p>
+    <p><a href="https://facebook.com/firstbaptistcrandall">Facebook</a> — live Sundays at 6 PM<br>
+      <a href="https://www.youtube.com/@FirstBaptistChurchCrandall">YouTube @FirstBaptistChurchCrandall</a></p>
+    <p>Sundays 9:45 &amp; 11:00<br>Wednesdays 6:30<br>Food bank 2nd &amp; 4th Saturdays 10–12</p>
+  </div>
+  <p class="footer-base">Founded 1893 · A Baptist Missionary Association church.</p>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 48);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('loaded')));
+</script>
+</body>
+</html>

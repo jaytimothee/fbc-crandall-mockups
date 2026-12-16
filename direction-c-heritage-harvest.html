@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>First Baptist Crandall — Serving Crandall since 1893</title>
+<meta name="description" content="First Baptist Crandall: a 130-year-old church family in Crandall, Texas. Worship Sundays, free groceries at the Janis Evans Memorial Food Bank every 2nd and 4th Saturday.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Archivo:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crimson: #6E1B20;
+    --linen: #F6F1E8;
+    --ink: #27211D;
+    --gold: #C8922A;
+    --white: #FFFFFF;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --max: 1150px;
+    --gutter: max(24px, calc((100vw - 1150px) / 2));
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--serif);
+    font-weight: 400;
+    color: var(--ink);
+    background: var(--white);
+    line-height: 1.65;
+    font-size: 1.0625rem;
+  }
+
+  img { display: block; max-width: 100%; height: auto; }
+
+  a { color: var(--crimson); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+  :focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  .wrap {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+  }
+
+  .small {
+    font-family: var(--sans);
+    font-size: 0.875rem;
+  }
+
+  /* ---------- notice bar ---------- */
+  .notice {
+    background: var(--gold);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-align: center;
+    padding: 0.45rem 1rem;
+  }
+
+  /* ---------- header ---------- */
+  header.site {
+    border-bottom: 1px solid #E4DCCC;
+    background: var(--white);
+  }
+  .site-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .brand img { width: 52px; height: 52px; object-fit: contain; }
+  .brand span {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.35rem;
+    letter-spacing: -0.01em;
+  }
+  nav.main ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.6rem;
+    align-items: center;
+  }
+  nav.main a {
+    font-family: var(--sans);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.35rem 0;
+    border-bottom: 2px solid transparent;
+  }
+  nav.main a:hover { border-bottom-color: var(--crimson); }
+  nav.main a.foodbank {
+    color: var(--crimson);
+    border-bottom: 2px solid var(--gold);
+  }
+  nav.main a.give {
+    border: 1.5px solid var(--crimson);
+    padding: 0.35rem 1rem;
+    color: var(--crimson);
+  }
+  nav.main a.give:hover { background: var(--crimson); color: var(--white); border-bottom-color: var(--crimson); }
+
+  /* ---------- buttons ---------- */
+  .btn {
+    display: inline-block;
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 1rem;
+    text-decoration: none;
+    padding: 0.85rem 1.7rem;
+    border: 2px solid transparent;
+  }
+  .btn-crimson {
+    background: var(--crimson);
+    color: var(--white);
+    border-color: var(--crimson);
+  }
+  .btn-crimson:hover { background: #561519; border-color: #561519; }
+  .btn-gold-outline {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--gold);
+  }
+  .btn-gold-outline:hover { background: var(--gold); color: var(--ink); }
+  .btn-linen-outline {
+    background: transparent;
+    color: var(--linen);
+    border-color: var(--gold);
+  }
+  .btn-linen-outline:hover { background: var(--gold); color: var(--ink); }
+
+  /* ---------- hero ---------- */
+  .hero {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    align-items: stretch;
+    background: var(--white);
+  }
+  .hero-text {
+    padding: clamp(3rem, 6vw, 5.5rem) clamp(2rem, 4vw, 4rem) clamp(3rem, 6vw, 5.5rem) var(--gutter);
+    align-self: center;
+  }
+  .hero-text h1 {
+    font-size: clamp(2.1rem, 4.2vw, 3.3rem);
+    margin-bottom: 1.4rem;
+  }
+  .hero-text h1 em {
+    font-style: normal;
+    color: var(--crimson);
+  }
+  .hero-text p {
+    max-width: 48ch;
+    margin-bottom: 2.1rem;
+  }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+  .hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    min-height: 420px;
+  }
+
+  /* ---------- service times band ---------- */
+  .times {
+    background: var(--linen);
+    border-top: 1px solid #E4DCCC;
+    border-bottom: 1px solid #E4DCCC;
+    padding: 2.4rem 0 2.2rem;
+  }
+  .times h2 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 1.1rem;
+    color: var(--crimson);
+  }
+  .times-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem 0;
+    font-family: var(--sans);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+  .times-row > div {
+    padding-right: 2rem;
+    margin-right: 2rem;
+    border-right: 1px solid #D8CDB6;
+    min-width: 13rem;
+  }
+  .times-row > div:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+  .times-row strong {
+    font-family: var(--serif);
+    font-weight: 600;
+    display: block;
+    font-size: 1.05rem;
+    margin-bottom: 0.2rem;
+  }
+  .times-foot {
+    margin-top: 1.6rem;
+    font-family: var(--sans);
+    font-size: 0.9375rem;
+    color: #55493F;
+  }
+  .times-foot a { color: var(--crimson); }
+
+  /* ---------- heritage spine ---------- */
+  .spine-section {
+    background: var(--white);
+    padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(3rem, 6vw, 5rem);
+  }
+  .spine-intro {
+    max-width: 68ch;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+  .spine-intro h2 {
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    margin-bottom: 0.9rem;
+  }
+  .spine {
+    position: relative;
+  }
+  .spine::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    margin-left: -1px;
+    background: var(--crimson);
+  }
+  .moment {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: clamp(2rem, 4vw, 3.5rem) 0;
+  }
+  .moment::before {
+    content: "";
+    position: absolute;
+    top: clamp(2.6rem, 4.6vw, 4.1rem);
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    margin-left: -7px;
+    border-radius: 50%;
+    background: var(--crimson);
+    border: 3px solid var(--white);
+    box-sizing: content-box;
+  }
+  .moment-body { grid-column: 1; padding-right: clamp(2.2rem, 5vw, 4.5rem); }
+  .moment:nth-of-type(even) .moment-body {
+    grid-column: 2;
+    padding-right: 0;
+    padding-left: clamp(2.2rem, 5vw, 4.5rem);
+  }
+  .moment .year {
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 0.9375rem;
+    color: var(--crimson);
+    margin-bottom: 0.5rem;
+  }
+  .moment h3 {
+    font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+    margin-bottom: 1rem;
+  }
+  .moment p { max-width: 68ch; margin-bottom: 1.1rem; }
+  .moment figure { margin-top: 1.6rem; }
+  .moment figcaption {
+    font-family: var(--sans);
+    font-size: 0.8125rem;
+    color: #6B5E52;
+    margin-top: 0.6rem;
+  }
+  .archive-call {
+    background: var(--linen);
+    border: 1px solid #E4DCCC;
+    border-top: 0;
+    font-family: var(--sans);
+    font-size: 0.8125rem;
+    color: #55493F;
+    padding: 0.65rem 0.9rem;
+  }
+  .archive-call strong {
+    font-weight: 500;
+    color: var(--crimson);
+  }
+  .moment-links {
+    font-family: var(--sans);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    margin-top: 0.4rem;
+  }
+  .moment-links a { margin-right: 1.6rem; }
+
+  /* award frame — the one permitted shadow */
+  .award {
+    border: 2px solid var(--gold);
+    padding: 1.6rem 1.8rem;
+    margin: 1.8rem 0 1.6rem;
+    background: var(--linen);
+    box-shadow: 0 6px 18px rgba(39, 33, 29, 0.10);
+  }
+  .award p.award-title {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.15rem;
+    margin-bottom: 0.6rem;
+    color: var(--crimson);
+  }
+  .award blockquote p {
+    font-style: italic;
+    margin-bottom: 0.4rem;
+  }
+  .award cite {
+    font-family: var(--sans);
+    font-style: normal;
+    font-size: 0.875rem;
+    color: #55493F;
+  }
+  .memorial {
+    font-family: var(--sans);
+    font-size: 0.9375rem;
+    color: #6B5E52;
+  }
+
+  /* pastor photo placeholder */
+  .pastor-placeholder {
+    border: 2px dashed var(--gold);
+    background: var(--linen);
+    padding: 3rem 1.5rem;
+    text-align: center;
+    font-family: var(--sans);
+    font-size: 0.9375rem;
+    color: #6B5E52;
+    margin-top: 1.6rem;
+  }
+  .pastor-quote {
+    border-left: 3px solid var(--gold);
+    padding-left: 1.4rem;
+    margin: 1.2rem 0 1.1rem;
+  }
+  .pastor-quote p {
+    font-size: 1.15rem;
+    line-height: 1.55;
+  }
+  .pastor-sign {
+    font-family: var(--sans);
+    font-size: 0.9375rem;
+    color: #55493F;
+  }
+
+  /* ---------- invitation band ---------- */
+  .invite {
+    background: var(--crimson);
+    color: var(--linen);
+    padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+  }
+  .invite h2 {
+    font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+    color: var(--white);
+    margin-bottom: 1.1rem;
+    max-width: 24ch;
+  }
+  .invite p {
+    max-width: 62ch;
+    margin-bottom: 2.1rem;
+    font-size: 1.1rem;
+  }
+  .invite .btn-crimson {
+    background: var(--linen);
+    color: var(--crimson);
+    border-color: var(--linen);
+  }
+  .invite .btn-crimson:hover { background: var(--white); border-color: var(--white); }
+  .invite-ctas { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+
+  /* ---------- sermons ---------- */
+  .sermons {
+    background: var(--linen);
+    padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+  }
+  .sermons h2 {
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    margin-bottom: 0.8rem;
+  }
+  .sermons .lede { max-width: 68ch; margin-bottom: 2.2rem; }
+  .sermons-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+  .sermons-grid figcaption,
+  .watch-note {
+    font-family: var(--sans);
+    font-size: 0.875rem;
+    color: #55493F;
+    margin-top: 0.7rem;
+  }
+  .thumb-link {
+    display: block;
+    border: 2px solid var(--crimson);
+  }
+  .thumb-link:hover { border-color: var(--gold); }
+  .thumb-link img { width: 100%; }
+
+  /* ---------- footer ---------- */
+  footer.site {
+    background: var(--ink);
+    color: var(--linen);
+    padding: 3rem 0 2.5rem;
+    font-family: var(--sans);
+    font-size: 0.9375rem;
+    line-height: 1.9;
+  }
+  footer.site a { color: var(--gold); }
+  footer.site .foot-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  footer.site h2 {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--white);
+    margin-bottom: 0.6rem;
+  }
+  .foot-legal {
+    margin-top: 2.2rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid #453C34;
+    color: #B9AEA2;
+    font-size: 0.875rem;
+  }
+
+  /* ---------- motion discipline ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    .btn, nav.main a, .thumb-link { transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease; }
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 920px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-text {
+      padding: 2.75rem 24px;
+      order: 2;
+    }
+    .hero-photo { order: 1; }
+    .hero-photo img { min-height: 0; max-height: 52vh; }
+
+    .spine::before { left: 11px; margin-left: 0; }
+    .moment,
+    .moment:nth-of-type(even) { grid-template-columns: 1fr; }
+    .moment-body,
+    .moment:nth-of-type(even) .moment-body {
+      grid-column: 1;
+      padding-left: 2.4rem;
+      padding-right: 0;
+    }
+    .moment::before { left: 11px; margin-left: -6px; width: 12px; height: 12px; }
+
+    .sermons-grid { grid-template-columns: 1fr; }
+    footer.site .foot-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 560px) {
+    .times-row > div {
+      border-right: 0;
+      margin-right: 0;
+      padding-right: 0;
+      width: 100%;
+    }
+    .brand span { font-size: 1.15rem; }
+  }
+</style>
+</head>
+<body id="top">
+
+  <!-- 1. Notice bar -->
+  <p class="notice">Design mockup C — “Heritage &amp; Harvest” — for review only, not a live site.</p>
+
+  <!-- 2. Header -->
+  <header class="site">
+    <div class="wrap site-inner">
+      <a class="brand" href="#top">
+        <img src="assets/cropped-UPDATED-logo-2.jpeg" alt="First Baptist Crandall logo in black, crimson, and amber">
+        <span>First Baptist Crandall</span>
+      </a>
+      <nav class="main" aria-label="Main navigation">
+        <ul>
+          <li><a href="#invite">Plan Your Visit</a></li>
+          <li><a href="#spine">About</a></li>
+          <li><a class="foodbank" href="#foodbank">Food Bank</a></li>
+          <li><a href="#sermons">Sermons</a></li>
+          <li><a href="#footer">Ministries</a></li>
+          <li><a class="give" href="#footer">Give</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 3. Split hero -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-text">
+        <h1 id="hero-heading">Serving Crandall since 1893. <em>New chapter, same family.</em></h1>
+        <p>For one hundred and thirty years, this brick church on Mowry Street has been where Crandall worships, marries, mourns, and shares groceries with neighbors. The door’s open. Come be part of the next chapter.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-crimson" href="#invite">Plan your visit</a>
+          <a class="btn btn-gold-outline" href="#foodbank">Food Bank Saturdays</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="assets/IMG_8164-1024x768.jpg" alt="Side view of First Baptist Crandall at golden hour, with its covered walkway and wide green lawn">
+      </div>
+    </section>
+
+    <!-- 4. Service times band -->
+    <section class="times" aria-labelledby="times-heading">
+      <div class="wrap">
+        <h2 id="times-heading">When we gather</h2>
+        <div class="times-row">
+          <div>
+            <strong>Sundays</strong>
+            Prayer 9:00 · Sunday School 9:45 · Worship 11:00 · Facebook Live 6:00&nbsp;pm
+          </div>
+          <div>
+            <strong>Wednesdays 6:30</strong>
+            Worship · Youth (7th–12th) · TruthSeekers Kids (K–6)
+          </div>
+          <div>
+            <strong>Mondays 6:00</strong>
+            Men’s Bible Study
+          </div>
+          <div>
+            <strong>Thursdays 6:30</strong>
+            Celebrate Recovery
+          </div>
+        </div>
+        <p class="times-foot">400 E Mowry Street, Crandall, TX 75114 — next to the Dairy Queen · <a href="tel:+19724723966">972-472-3966</a></p>
+      </div>
+    </section>
+
+    <!-- 5. The heritage spine -->
+    <section class="spine-section" id="spine" aria-labelledby="spine-heading">
+      <div class="wrap">
+        <div class="spine-intro">
+          <h2 id="spine-heading">Thirteen decades on one corner</h2>
+          <p>Churches like to talk about history. We’d rather show you a thread that still holds: the same family, gathering on the same corner, finding new ways to love the same town.</p>
+        </div>
+
+        <div class="spine">
+
+          <!-- Moment 1: 1893 -->
+          <article class="moment">
+            <div class="moment-body">
+              <p class="year">1893</p>
+              <h3>On foot, horseback, and horse-drawn carriage</h3>
+              <p>When this congregation first gathered, families traveled to church on foot, horseback, or horse-drawn carriages. The roads changed. The town grew. The railroad came and went, and Highway 175 arrived with everyone on it. Through all of it, families have kept gathering on this corner — to worship, to marry, to mourn, and to look after one another.</p>
+              <p>Grandparents here were once the kids squirming in these pews. Some of the newest faces moved to Heartland last month. It’s the same church either way.</p>
+              <figure>
+                <img src="assets/Photo-of-church-outside-1-1024x768.jpg" alt="Front of the brick church with its white steeple against a blue sky, a cross on the covered porch">
+                <p class="archive-call"><strong>Reserved for a photo from the church archives</strong> — can you help us find pictures from 1893–1950s?</p>
+                <figcaption>The brick sanctuary on Mowry Street, home to the same church family since 1893.</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <!-- Moment 2: 2024 -->
+          <article class="moment" id="foodbank">
+            <div class="moment-body">
+              <p class="year">2024</p>
+              <h3>The gym becomes a harvest</h3>
+              <p>Every 2nd and 4th Saturday, 10 am to 12 pm, our gym fills with groceries and neighbors. The Janis Evans Memorial Food Bank is free and open to all — no paperwork, no qualifying questions, no strings. If you need food, come get food. We partner with the North Texas Food Bank to keep the shelves full.</p>
+              <div class="award">
+                <p class="award-title">2024 Emerging Partner of the Year — Kaufman County</p>
+                <blockquote>
+                  <p>“Their volunteers consistently greet community members warmly.”</p>
+                  <cite>— North Texas Food Bank</cite>
+                </blockquote>
+              </div>
+              <p class="memorial">Named in loving memory of Janis Evans — her story will be told here.</p>
+              <figure>
+                <img src="assets/image0-2-1024x768.jpeg" alt="Around thirty-five church members of all ages celebrating together in the gym where the food bank is held">
+                <figcaption>The church family in the gym — the same room where groceries are shared twice a month.</figcaption>
+              </figure>
+              <p class="moment-links">
+                <a href="#invite">Get food</a>
+                <a href="#invite">Volunteer</a>
+                <a href="#footer">Give</a>
+              </p>
+            </div>
+          </article>
+
+          <!-- Moment 3: Today -->
+          <article class="moment">
+            <div class="moment-body">
+              <p class="year">Today</p>
+              <h3>A new chapter</h3>
+              <p>In 2025, Pastor Nathan Hartfield began leading this church family — the newest voice in a 130-year story. His welcome to you:</p>
+              <blockquote class="pastor-quote">
+                <p>“Whether your family has been here five generations or five days, there’s a seat with your name on it. Come sit with us Sunday — and if you need anything at all, call me: <a href="tel:+19724723966">972-472-3966</a>.”</p>
+              </blockquote>
+              <p class="pastor-sign">— Nathan Hartfield, Pastor</p>
+              <div class="pastor-placeholder" role="img" aria-label="Placeholder for a photo of Pastor Nathan Hartfield">
+                Pastor Nathan’s photo goes here
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Invitation band -->
+    <section class="invite" id="invite" aria-labelledby="invite-heading">
+      <div class="wrap">
+        <h2 id="invite-heading">Two front doors, one house.</h2>
+        <p>On Sundays we worship. On 2nd and 4th Saturdays we share groceries. Same building, same people, same welcome — and both doors are yours. Come through whichever one you need first.</p>
+        <div class="invite-ctas">
+          <a class="btn btn-crimson" href="#times-heading">Plan your visit</a>
+          <a class="btn btn-linen-outline" href="#foodbank">Food Bank Saturdays</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Sermons -->
+    <section class="sermons" id="sermons" aria-labelledby="sermons-heading">
+      <div class="wrap">
+        <h2 id="sermons-heading">If you can’t make it in person</h2>
+        <p class="lede">Recent services are on YouTube, and we stream live on Facebook every Sunday at 6 pm. Watch from home until you’re ready to take a pew.</p>
+        <div class="sermons-grid">
+          <figure>
+            <img src="assets/church-pic-1024x847.jpg" alt="Inside the sanctuary: a wooden cross on the wall, a white piano, and fresh flowers at the front">
+            <figcaption>The sanctuary, ready for Sunday.</figcaption>
+          </figure>
+          <div>
+            <a class="thumb-link" href="https://www.youtube.com/@FirstBaptistChurchCrandall">
+              <img src="https://img.youtube.com/vi/C2MZESNfXkY/maxresdefault.jpg" alt="Still frame from a recent First Baptist Crandall service on YouTube">
+            </a>
+            <p class="watch-note">Recent services on YouTube · live on Facebook Sundays 6&nbsp;pm.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 8. Footer -->
+  <footer class="site" id="footer">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <h2>First Baptist Crandall</h2>
+          <address style="font-style: normal;">
+            400 E Mowry Street, Crandall, TX 75114<br>
+            <a href="tel:+19724723966">972-472-3966</a><br>
+            <a href="mailto:Firstbaptistcrandall@gmail.com">Firstbaptistcrandall@gmail.com</a>
+          </address>
+        </div>
+        <div>
+          <h2>Find us online</h2>
+          <p>
+            <a href="https://www.facebook.com/firstbaptistcrandall">facebook.com/firstbaptistcrandall</a><br>
+            <a href="https://www.youtube.com/@FirstBaptistChurchCrandall">YouTube — @FirstBaptistChurchCrandall</a>
+          </p>
+        </div>
+      </div>
+      <p class="foot-legal">A Baptist Missionary Association church · Founded 1893 · Families Helping Bring Families Closer to Christ</p>
+    </div>
+  </footer>
+
+</body>
+</html>

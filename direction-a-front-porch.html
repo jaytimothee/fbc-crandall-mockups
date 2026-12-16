@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Baptist Crandall — You're welcome here. Really.</title>
+<meta name="description" content="A small church with a big front porch, serving Crandall, Texas since 1893. Sundays 11 am. Free food bank every 2nd &amp; 4th Saturday.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #FBF8F3;
+    --ink: #231D1A;
+    --crimson: #7D1F24;
+    --amber: #E3A13C;
+    --porch-white: #FFFFFF;
+    --brick: #4A2B22;
+    --display: "Fraunces", Georgia, "Times New Roman", serif;
+    --body: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  img { display: block; max-width: 100%; }
+
+  h1, h2, h3 {
+    font-family: var(--display);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+  }
+
+  p { max-width: 70ch; }
+
+  a { color: var(--crimson); }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid var(--crimson);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .on-dark a:focus-visible { outline-color: var(--amber); }
+
+  .container {
+    max-width: 1100px;
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
+
+  /* 1 — Notice bar */
+  .notice {
+    background: var(--amber);
+    color: var(--ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 0.4rem 24px;
+    text-align: center;
+  }
+
+  /* 2 — Header */
+  .site-header { padding: 1.1rem 0 1.2rem; }
+
+  .site-header .container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem 2rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .brand img { width: 52px; height: auto; }
+
+  .brand span {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.2rem;
+    line-height: 1.15;
+  }
+
+  .site-nav { margin-left: auto; }
+
+  .site-nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.4rem;
+  }
+
+  .site-nav a {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.97rem;
+    padding: 0.2rem 0;
+    border-bottom: 2px solid transparent;
+  }
+
+  .site-nav a:hover { border-bottom-color: var(--amber); }
+
+  .site-nav a.foodbank-link::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--crimson);
+    margin-right: 0.45rem;
+    vertical-align: 1px;
+  }
+
+  /* 3 — Hero */
+  .hero-photo img {
+    width: 100%;
+    height: clamp(340px, 54vw, 580px);
+    object-fit: cover;
+    object-position: 68% 45%; /* keep the porch entrance with the white posts and cross in frame */
+  }
+
+  .hero-panel {
+    background: var(--paper);
+    max-width: 620px;
+    padding: 2.2rem 2.4rem 2rem;
+    margin-top: -130px;
+    position: relative;
+  }
+
+  .hero-panel h1 {
+    font-size: clamp(2.1rem, 5.4vw, 3.4rem);
+  }
+
+  .hero-panel p {
+    margin-top: 0.9rem;
+    font-size: 1.1rem;
+  }
+
+  /* The two doors */
+  .doors {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 270px));
+    gap: 1.6rem;
+    margin-top: 2.4rem;
+  }
+
+  .door {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    text-align: center;
+    text-decoration: none;
+    aspect-ratio: 5 / 7;
+    border-radius: 135px 135px 8px 8px; /* arched top, like the porch doors */
+    padding: 1.4rem 1.2rem 1.8rem;
+    position: relative;
+    transition: transform 160ms ease;
+  }
+
+  .door::before { /* inner door frame line */
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border-radius: 125px 125px 4px 4px;
+    border: 2px solid currentColor;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .door:hover { transform: translateY(-4px); }
+
+  .door strong {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+    line-height: 1.15;
+  }
+
+  .door small {
+    display: block;
+    margin-top: 0.6rem;
+    font-size: 0.92rem;
+    line-height: 1.4;
+    opacity: 0.92;
+  }
+
+  .door-visit { background: var(--crimson); color: var(--paper); }
+  .door-foodbank { background: var(--amber); color: var(--ink); }
+
+  /* 4 — Week strip */
+  section { padding-block: 4.5rem; }
+
+  .section-heading {
+    font-size: clamp(1.7rem, 3.4vw, 2.3rem);
+    margin-bottom: 1.8rem;
+  }
+
+  .week-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .week-list { list-style: none; }
+
+  .week-list > li {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+    gap: 1.2rem;
+    padding-block: 1rem;
+    border-top: 1px solid rgba(35, 29, 26, 0.15);
+  }
+
+  .week-list > li:last-child { border-bottom: 1px solid rgba(35, 29, 26, 0.15); }
+
+  .week-day {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: var(--crimson);
+  }
+
+  .week-events { list-style: none; }
+  .week-events li { padding-block: 0.1rem; }
+  .week-events time { font-weight: 600; }
+
+  .week-photo img {
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+
+  /* 5 — Pastor's welcome */
+  .pastor-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .pastor-letter p { margin-bottom: 1.1rem; }
+
+  .pastor-signoff {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.2rem;
+    color: var(--crimson);
+  }
+
+  .photo-placeholder {
+    border: 2px dashed rgba(35, 29, 26, 0.4);
+    background: var(--paper);
+    border-radius: 4px;
+    width: 100%;
+    max-width: 300px;
+    aspect-ratio: 3 / 4;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1.5rem;
+    color: rgba(35, 29, 26, 0.65);
+    font-size: 0.875rem;
+    font-style: italic;
+  }
+
+  /* 6 — Food bank */
+  .foodbank {
+    background: var(--crimson);
+    color: var(--paper);
+  }
+
+  .foodbank a { color: var(--paper); }
+
+  .foodbank .section-heading { color: var(--porch-white); }
+
+  .foodbank-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .foodbank-facts {
+    list-style: none;
+    margin-block: 1.2rem 1.6rem;
+  }
+
+  .foodbank-facts li {
+    padding: 0.35rem 0 0.35rem 1.3rem;
+    position: relative;
+  }
+
+  .foodbank-facts li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.95rem;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--amber);
+  }
+
+  .award-quote {
+    border: 2px solid var(--amber);
+    border-radius: 4px;
+    padding: 1.3rem 1.5rem;
+    margin-block: 1.8rem;
+  }
+
+  .award-quote strong {
+    display: block;
+    font-family: var(--display);
+    font-size: 1.1rem;
+    color: var(--amber);
+    margin-bottom: 0.5rem;
+  }
+
+  .award-quote cite { font-style: normal; font-size: 0.92rem; opacity: 0.85; }
+
+  .foodbank-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-block: 1.6rem 1.4rem;
+  }
+
+  .fb-btn {
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.65rem 1.4rem;
+    border-radius: 4px;
+    border: 2px solid var(--paper);
+    color: var(--paper);
+  }
+
+  .fb-btn:hover { background: rgba(251, 248, 243, 0.12); }
+
+  .fb-btn.primary {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: var(--ink);
+  }
+
+  .fb-btn.primary:hover { background: #d4922f; }
+
+  .foodbank-memory { font-size: 0.95rem; opacity: 0.85; }
+
+  .foodbank-photo img { width: 100%; border-radius: 4px; }
+
+  .foodbank-photo figcaption {
+    font-size: 0.9rem;
+    margin-top: 0.6rem;
+    opacity: 0.85;
+  }
+
+  /* 7 — Visit trio */
+  .visit-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr) minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .visit-grid h3 {
+    font-size: 1.35rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .visit-grid img {
+    width: 100%;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+  }
+
+  .visit-grid p { font-size: 1rem; }
+
+  .visit-col-expect { border-left: 4px solid var(--amber); padding-left: 1.4rem; }
+
+  /* 8 — Sermons band */
+  .sermons { background: var(--porch-white); }
+
+  .sermons-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .sermons-thumb { display: block; }
+  .sermons-thumb img { width: 100%; border-radius: 4px; }
+
+  .sermons-thumb figcaption {
+    font-size: 0.9rem;
+    margin-top: 0.6rem;
+    color: rgba(35, 29, 26, 0.7);
+  }
+
+  .sermons-copy p { margin-block: 1rem 1.4rem; }
+
+  .text-btn {
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 600;
+    background: var(--crimson);
+    color: var(--paper);
+    padding: 0.65rem 1.5rem;
+    border-radius: 4px;
+  }
+
+  .text-btn:hover { background: #641a1e; }
+
+  /* 9 — Footer */
+  .site-footer {
+    background: var(--brick);
+    color: var(--paper);
+    padding-block: 3.5rem 2.5rem;
+    font-size: 0.97rem;
+  }
+
+  .site-footer a { color: var(--amber); }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+
+  .site-footer h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+    color: var(--porch-white);
+  }
+
+  .site-footer address { font-style: normal; }
+
+  .site-footer ul { list-style: none; }
+  .site-footer li { padding-block: 0.15rem; }
+
+  .footer-line {
+    margin-top: 2.8rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid rgba(251, 248, 243, 0.25);
+    font-size: 0.9rem;
+    opacity: 0.85;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .door { transition: none; }
+    .door:hover { transform: none; }
+  }
+
+  @media (max-width: 860px) {
+    section { padding-block: 3.2rem; }
+    .week-grid,
+    .pastor-grid,
+    .foodbank-grid,
+    .sermons-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    .visit-grid { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; }
+    .footer-grid { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
+    .week-photo img { min-height: 0; height: auto; }
+  }
+
+  @media (max-width: 480px) {
+    .container { padding-inline: 16px; }
+    .hero-panel { padding: 1.6rem 1.4rem; margin-top: -70px; }
+    .doors { gap: 0.9rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .door { border-radius: 90px 90px 6px 6px; padding: 1rem 0.8rem 1.2rem; }
+    .door::before { inset: 7px; border-radius: 83px 83px 3px 3px; }
+    .week-list > li { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+  }
+</style>
+</head>
+<body id="top">
+
+<p class="notice">Design mockup A — “The Front Porch” — for review only, not a live site.</p>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="#top">
+      <img src="assets/cropped-UPDATED-logo-2.jpeg" alt="FbC Crandall logo in black, crimson, and amber lettering">
+      <span>First Baptist Crandall</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#visit">Plan Your Visit</a></li>
+        <li><a href="#pastor">About</a></li>
+        <li><a class="foodbank-link" href="#foodbank">Food Bank</a></li>
+        <li><a href="#sermons">Sermons</a></li>
+        <li><a href="#week">Ministries</a></li>
+        <li><a href="#footer-give" title="Online giving comes with the real site">Give</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- Hero -->
+  <section class="hero" style="padding-block: 0 4.5rem;">
+    <div class="hero-photo">
+      <img src="assets/Photo-of-church-outside-1-1024x768.jpg"
+           alt="The brick front of First Baptist Crandall under a blue sky — white steeple above a covered porch entrance with a wooden cross">
+    </div>
+    <div class="container">
+      <div class="hero-panel">
+        <h1>You’re welcome here. Really.</h1>
+        <p>A small church with a big front porch — serving Crandall since 1893.</p>
+      </div>
+      <div class="doors">
+        <a class="door door-visit" href="#visit">
+          <strong>Plan your visit</strong>
+          <small>Sundays 11:00 am · kids welcome</small>
+        </a>
+        <a class="door door-foodbank" href="#foodbank">
+          <strong>Food Bank Saturdays</strong>
+          <small>2nd &amp; 4th Saturdays · 10–12 · free to everyone</small>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- This week -->
+  <section id="week">
+    <div class="container">
+      <h2 class="section-heading">This week at FBC</h2>
+      <div class="week-grid">
+        <ul class="week-list">
+          <li>
+            <span class="week-day">Sunday</span>
+            <ul class="week-events">
+              <li><time>9:00 am</time> — Prayer</li>
+              <li><time>9:45 am</time> — Sunday School</li>
+              <li><time>11:00 am</time> — Worship</li>
+              <li><time>6:00 pm</time> — Evening worship on Facebook Live</li>
+            </ul>
+          </li>
+          <li>
+            <span class="week-day">Monday</span>
+            <ul class="week-events">
+              <li><time>6:00 pm</time> — Men’s Bible Study</li>
+            </ul>
+          </li>
+          <li>
+            <span class="week-day">Wednesday</span>
+            <ul class="week-events">
+              <li><time>6:30 pm</time> — Worship &amp; Bible Study</li>
+              <li><time>6:30 pm</time> — Youth (7th–12th grade)</li>
+              <li><time>6:30 pm</time> — TruthSeekers Kids (K–6)</li>
+            </ul>
+          </li>
+          <li>
+            <span class="week-day">Thursday</span>
+            <ul class="week-events">
+              <li><time>6:30 pm</time> — Celebrate Recovery</li>
+            </ul>
+          </li>
+        </ul>
+        <div class="week-photo">
+          <img src="assets/IMG_8164-1024x768.jpg"
+               alt="The long covered walkway along the side of the church, warm brick beside a green lawn">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pastor's welcome -->
+  <section id="pastor">
+    <div class="container">
+      <h2 class="section-heading">A word from Pastor Nathan</h2>
+      <div class="pastor-grid">
+        <div class="pastor-letter">
+          <p>Whether you’ve lived in Crandall all your life or you just unpacked your last box, there’s a seat here with your name on it.</p>
+          <p>We’re a church family that believes nobody should walk through life alone — and nobody in our town should go hungry. Come sit with us this Sunday. And if you need anything at all, call me — <a href="tel:+19724723966">972-472-3966</a>.</p>
+          <p class="pastor-signoff">Pastor Nathan Hartfield</p>
+        </div>
+        <div class="photo-placeholder" role="img" aria-label="Placeholder: Pastor Nathan's portrait — coming with his welcome">
+          Pastor Nathan’s portrait — coming with his welcome
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Food bank -->
+  <section id="foodbank" class="foodbank on-dark">
+    <div class="container">
+      <h2 class="section-heading">The Janis Evans Memorial Food Bank</h2>
+      <div class="foodbank-grid">
+        <div>
+          <p>Two front doors, one house. Our food bank is as much a part of this church as Sunday morning.</p>
+          <ul class="foodbank-facts">
+            <li>Every 2nd &amp; 4th Saturday, 10:00 am – 12:00 pm</li>
+            <li>In our gym at 400 E Mowry St, Crandall</li>
+            <li>Free groceries — no paperwork, everyone welcome</li>
+            <li>In partnership with the North Texas Food Bank</li>
+          </ul>
+          <blockquote class="award-quote">
+            <strong>2024 Emerging Partner of the Year — Kaufman County</strong>
+            <p>“Their volunteers consistently greet community members warmly.”</p>
+            <cite>— North Texas Food Bank</cite>
+          </blockquote>
+          <div class="foodbank-actions">
+            <a class="fb-btn primary" href="tel:+19724723966" title="Call the church — food bank info page comes with the real site">Get food</a>
+            <a class="fb-btn" href="mailto:Firstbaptistcrandall@gmail.com?subject=Food%20bank%20volunteering">Volunteer with us</a>
+            <a class="fb-btn" href="tel:+19724723966" title="Call the church — online giving comes with the real site">Give food or funds</a>
+          </div>
+          <p class="foodbank-memory">Named in loving memory of Janis Evans — her story will live on this page.</p>
+        </div>
+        <figure class="foodbank-photo">
+          <img src="assets/image0-2-1024x768.jpeg"
+               alt="About thirty-five church members of all ages gathered in the gym, smiling and celebrating together">
+          <figcaption>Our church family in the gym — the same room where the food bank opens its doors twice a month.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit trio -->
+  <section id="visit">
+    <div class="container">
+      <h2 class="section-heading">Your first Sunday, made easy</h2>
+      <div class="visit-grid">
+        <div class="visit-col-expect">
+          <h3>What to expect</h3>
+          <img src="assets/church-pic-1024x847.jpg"
+               alt="Inside the sanctuary — a wooden cross on the stage beside a white piano and fresh flowers">
+          <p>Come as you are — boots, ball caps, Sunday best, all of it. The service runs about an hour, and someone will greet you at the door before you can reach for the handle.</p>
+        </div>
+        <div>
+          <h3>Kids &amp; youth</h3>
+          <p>TruthSeekers Kids (K–6) and Youth (7th–12th grade) both meet Wednesdays at 6:30 pm. On Sunday mornings, kids are always welcome in worship with you.</p>
+        </div>
+        <div>
+          <h3>Finding us</h3>
+          <img src="assets/RenderedImage-1024x768.jpg"
+               alt="The church's roadside sign on East Mowry Street showing service times">
+          <p>400 E Mowry St — right next to the Dairy Queen. Park anywhere; the porch doors are open.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sermons band -->
+  <section id="sermons" class="sermons">
+    <div class="container">
+      <div class="sermons-grid">
+        <figure class="sermons-thumb">
+          <a href="https://www.youtube.com/@FirstBaptistChurchCrandall">
+            <img src="https://img.youtube.com/vi/C2MZESNfXkY/maxresdefault.jpg"
+                 alt="Video still from First Baptist Crandall's most recent Sunday service on YouTube">
+          </a>
+          <figcaption>Our most recent Sunday service.</figcaption>
+        </figure>
+        <div class="sermons-copy">
+          <h2 class="section-heading" style="margin-bottom: 0;">Missed a Sunday?</h2>
+          <p>Watch recent services on YouTube any time. We’re also live on Facebook on Sunday evenings at 6.</p>
+          <a class="text-btn" href="https://www.youtube.com/@FirstBaptistChurchCrandall">Watch on YouTube</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer on-dark" id="footer-give">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>First Baptist Crandall</h3>
+        <address>
+          400 E Mowry Street<br>
+          Crandall, TX 75114<br>
+          <a href="tel:+19724723966">972-472-3966</a><br>
+          <a href="mailto:Firstbaptistcrandall@gmail.com">Firstbaptistcrandall@gmail.com</a>
+        </address>
+      </div>
+      <div>
+        <h3>Each week</h3>
+        <ul>
+          <li>Sunday — Prayer 9:00, Sunday School 9:45, Worship 11:00, Facebook Live 6:00 pm</li>
+          <li>Monday — Men’s Bible Study 6:00 pm</li>
+          <li>Wednesday — Worship, Youth &amp; TruthSeekers Kids 6:30 pm</li>
+          <li>Thursday — Celebrate Recovery 6:30 pm</li>
+          <li>Food bank — 2nd &amp; 4th Saturdays, 10 am–12 pm, in the gym</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Find us online</h3>
+        <ul>
+          <li><a href="https://facebook.com/firstbaptistcrandall">Facebook — facebook.com/firstbaptistcrandall</a></li>
+          <li><a href="https://www.youtube.com/@FirstBaptistChurchCrandall">YouTube — First Baptist Church Crandall</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-line">A Baptist Missionary Association church · Serving Crandall since 1893 · “Families Helping Bring Families Closer to Christ”</p>
+  </div>
+</footer>
+
+</body>
+</html>
