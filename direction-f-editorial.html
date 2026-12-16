@@ -192,7 +192,8 @@
     opacity: 0;
     translate: 0 20px;
   }
-  .print img {
+  .print img,
+  .print video {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -225,15 +226,23 @@
     html { scroll-behavior: auto; }
   }
 
-  /* ---------- intro editorial ---------- */
+  /* ---------- intro editorial card ---------- */
   .intro {
     background: var(--bone);
     padding: clamp(9rem, 16vh, 13rem) clamp(1.25rem, 4vw, 3.5rem) clamp(5rem, 10vh, 8rem);
   }
-  .intro-inner { max-width: 58ch; margin-left: clamp(0rem, 8vw, 9rem); }
+  .intro-inner {
+    max-width: 44rem;
+    margin-left: clamp(0rem, 8vw, 9rem);
+    background: var(--moss);
+    border-radius: 50% 50% 24px 24px / 16% 16% 24px 24px;
+    padding: clamp(2.75rem, 5vw, 4rem) clamp(1.75rem, 4vw, 3.25rem) clamp(2.25rem, 4vw, 3rem);
+    box-shadow: 0 18px 40px -28px rgba(20, 32, 25, 0.35);
+  }
   .intro p {
-    font-size: 1.35rem;
-    line-height: 1.65;
+    font-size: 1.3rem;
+    line-height: 1.6;
+    max-width: 44ch;
   }
   .intro .it { font-size: 1.12em; }
   .intro-since {
@@ -310,7 +319,39 @@
     max-width: 16ch;
   }
   .fb-copy h2 em { font-weight: 400; }
-  .fb-copy > p { max-width: 54ch; margin-top: 1.25rem; font-size: 1.1rem; }
+  .fb-kicker {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: rgba(20, 32, 25, 0.6);
+    margin-bottom: 1rem;
+  }
+  .fb-cards {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+    margin-top: 1.75rem;
+    max-width: 34rem;
+  }
+  .fb-card {
+    background: var(--bone);
+    border-radius: 50% 50% 14px 14px / 24% 24% 14px 14px;
+    padding: 1.6rem 0.9rem 1.2rem;
+    text-align: center;
+    box-shadow: 0 12px 26px -16px rgba(20, 32, 25, 0.3);
+  }
+  .fb-card::before {
+    content: "";
+    display: block;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--apricot);
+    margin: 0 auto 0.75rem;
+  }
+  .fb-card strong { display: block; font-weight: 700; font-size: 1.12rem; letter-spacing: -0.01em; line-height: 1.25; }
+  .fb-card span { display: block; margin-top: 0.2rem; font-size: 0.92rem; color: rgba(20, 32, 25, 0.68); }
   .pullquote {
     border: 0;
     margin: 2.25rem 0 0;
@@ -338,6 +379,27 @@
   }
   .fb-links .link-plain:hover { color: var(--forest); text-decoration-thickness: 4px; }
   .fb-honest { margin-top: 2rem; font-size: 0.92rem; color: rgba(20, 32, 25, 0.6); font-style: normal; }
+
+  /* ---------- quiet band ---------- */
+  .still {
+    background: var(--forest);
+    color: var(--bone);
+    text-align: center;
+    padding: clamp(6.5rem, 16vh, 11rem) clamp(1.25rem, 4vw, 3.5rem);
+  }
+  .still-line {
+    font-size: clamp(2rem, 5vw, 3.8rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+  }
+  .still-line em { font-size: 1.08em; color: var(--apricot); }
+  .still-meta {
+    margin-top: 1.5rem;
+    font-size: 0.95rem;
+    letter-spacing: 0.01em;
+    color: rgba(245, 243, 238, 0.65);
+  }
 
   /* ---------- latest message ---------- */
   .message {
@@ -502,11 +564,28 @@
     .message { grid-template-columns: 1fr; }
     .message-copy { order: -1; }
   }
+  @media (max-width: 640px) {
+    .hero-prints {
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: -3.5rem;
+    }
+    .print-a { width: min(68vw, 14rem); margin-bottom: 0; }
+    .print-b { width: min(74vw, 16rem); }
+    .intro { padding-top: 7rem; }
+    .intro-inner { padding: 2.25rem 1.5rem 2rem; }
+    .door { padding: 1.9rem 1.4rem; }
+    .fb-cards { grid-template-columns: 1fr; gap: 0.8rem; max-width: 22rem; }
+    .fb-card { padding: 1.3rem 1rem 1.1rem; }
+    .fb-photo { max-width: 16rem; }
+    .still { padding: 5rem 1.25rem; }
+  }
   @media (max-width: 560px) {
     .wordmark { display: none; }
     .nav-links { gap: 0.9rem; }
     .nav-links li.hide-sm { display: none; }
-    .intro p { font-size: 1.2rem; }
+    .intro p { font-size: 1.15rem; }
     .hero-actions .btn { padding: 0.8rem 1.4rem; font-size: 0.95rem; }
   }
 </style>
@@ -546,7 +625,10 @@
         <img src="assets/image0-2-1024x768.jpeg" alt="The First Baptist Crandall congregation gathered together in the gym">
       </figure>
       <figure class="print print-b">
-        <img src="assets/Photo-of-church-outside-1-1024x768.jpg" alt="The brick church building and steeple against a Texas sky">
+        <!-- Video: Mixkit free license — https://assets.mixkit.co/videos/50847/50847-720.mp4 -->
+        <video id="hero-video" autoplay muted loop playsinline preload="metadata"
+               aria-label="A slow, calm glide into a sunlit forest"
+               src="https://assets.mixkit.co/videos/50847/50847-720.mp4"></video>
       </figure>
     </div>
   </section>
@@ -554,7 +636,7 @@
   <section class="intro" aria-label="Who we are">
     <div class="intro-inner">
       <span class="intro-since">First Baptist Crandall, since 1893</span>
-      <p>Since 1893 this corner of Mowry Street has been a place where Crandall gathers. On Sundays the sanctuary fills with worship. On the 2nd and 4th Saturdays, the gym fills with groceries and neighbors. <span class="it">Two front doors. One house.</span> Both are yours.</p>
+      <p>Since 1893, this corner of Mowry Street has been where Crandall gathers. <span class="it">Two front doors</span> — Sunday worship and Saturday groceries — and both are yours.</p>
     </div>
   </section>
 
@@ -563,8 +645,7 @@
       <h2>New <em>here</em>?</h2>
       <ul class="door-list">
         <li>Sundays — Sunday School at 9:45, worship at 11.</li>
-        <li>Wednesdays at 6:30 — worship, youth for 7th–12th grade, and kids K–6.</li>
-        <li>Come as you are. Someone will save you a seat.</li>
+        <li>Wednesdays at 6:30 — worship, youth 7th–12th, kids K–6.</li>
       </ul>
       <a class="btn btn-bone" href="#rhythm">Plan your visit</a>
     </article>
@@ -572,8 +653,7 @@
       <h2>Need <em>groceries</em>?</h2>
       <ul class="door-list">
         <li>2nd &amp; 4th Saturdays, 10 AM–12 PM.</li>
-        <li>Free groceries. No paperwork.</li>
-        <li>Everyone welcome.</li>
+        <li>Free groceries, no paperwork — everyone welcome.</li>
       </ul>
       <a class="btn btn-forest" href="#foodbank">Food bank</a>
     </article>
@@ -585,7 +665,12 @@
     </figure>
     <div class="fb-copy">
       <h2>The other front <em>door</em></h2>
-      <p>The Janis Evans Memorial Food Bank opens the gym on the 2nd and 4th Saturdays of every month, 10 AM to 12 PM. Free groceries, no paperwork, everyone welcome — neighbors helping neighbors, the way this town has always worked.</p>
+      <p class="fb-kicker">The Janis Evans Memorial Food Bank</p>
+      <ul class="fb-cards">
+        <li class="fb-card"><strong>2nd &amp; 4th</strong><span>Saturdays</span></li>
+        <li class="fb-card"><strong>10–12</strong><span>in the gym</span></li>
+        <li class="fb-card"><strong>Free</strong><span>everyone welcome</span></li>
+      </ul>
       <blockquote class="pullquote">
         <p>“Their volunteers consistently greet community members warmly.”</p>
       </blockquote>
@@ -597,6 +682,11 @@
       </div>
       <p class="fb-honest">Named for Janis Evans. Her story will be told here.</p>
     </div>
+  </section>
+
+  <section class="still" aria-label="A quiet moment">
+    <p class="still-line">Be <em>still</em>, and know.</p>
+    <p class="still-meta">Psalm 46:10 · Sundays at 11</p>
   </section>
 
   <section class="message" id="message" aria-label="Latest message">
@@ -652,6 +742,16 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
   requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('loaded')));
+
+  const heroVideo = document.getElementById('hero-video');
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const syncVideo = () => {
+    if (!heroVideo) return;
+    if (motionQuery.matches) { heroVideo.pause(); }
+    else { heroVideo.play().catch(() => {}); }
+  };
+  motionQuery.addEventListener('change', syncVideo);
+  syncVideo();
 </script>
 </body>
 </html>

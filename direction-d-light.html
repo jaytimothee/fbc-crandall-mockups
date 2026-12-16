@@ -237,30 +237,53 @@
   .msg-body p{max-width:38ch;margin-bottom:1.8rem}
   .msg-body .links{display:flex;gap:1.8rem;flex-wrap:wrap;font-weight:600}
 
+  /* ---------- video breather ---------- */
+  .breather{
+    position:relative;height:70svh;min-height:420px;
+    overflow:hidden;background:var(--black);
+    display:flex;align-items:flex-end;
+  }
+  .breather video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .breather .scrim{
+    position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(0,0,0,.10) 35%,rgba(0,0,0,.55));
+  }
+  .breather .still{position:relative;z-index:2;color:var(--white);padding:0 4vw 3.2rem}
+  .breather .still p{font-size:clamp(2.3rem,6.4vw,4.8rem)}
+  .breather .still cite{
+    font-style:normal;display:block;margin-top:1rem;
+    font-size:.9rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  }
+
   /* ---------- food bank ---------- */
-  .foodbank{background:var(--black);color:var(--white);padding:7.5rem 4vw 7rem}
+  .foodbank{background:var(--black);color:var(--white);padding:7rem 4vw 6.5rem}
   .foodbank-inner{max-width:1400px;margin:0 auto}
-  .fb-lede{font-size:1.1rem;font-weight:500;max-width:46ch;margin-bottom:2.8rem}
-  .fb-lede em{font-style:normal;color:var(--cobalt);background:var(--white);padding:.03em .28em;font-weight:700}
-  .fb-stat{
-    font-size:clamp(2.9rem,8.6vw,7.6rem);
-    text-transform:uppercase;
-    margin-bottom:.4em;
+  .fb-kicker{font-size:1.05rem;font-weight:700;font-stretch:112%;margin-bottom:2.2rem}
+  .fb-kicker em{font-style:normal;color:var(--cobalt);background:var(--white);padding:.03em .28em}
+  .fb-cards{
+    display:grid;grid-template-columns:1.5fr 1fr;
+    gap:1rem;margin-bottom:3rem;
   }
-  .fb-stat .co{color:var(--cobalt-soft);-webkit-text-stroke:0;}
-  .fb-facts{
-    display:flex;gap:.9em;flex-wrap:wrap;
-    font-size:clamp(1.15rem,2.1vw,1.6rem);font-weight:700;font-stretch:112%;
-    letter-spacing:-0.01em;
-    margin-bottom:3.4rem;
+  .fb-card{padding:2.2rem 2rem}
+  .fb-card-main{
+    grid-row:1/3;
+    background:var(--cobalt);color:var(--white);
+    display:flex;align-items:flex-end;min-height:320px;
   }
-  .fb-facts span + span::before{content:"·";color:var(--cobalt-soft);margin-right:.9rem;font-weight:900}
-  .fb-cred{
-    border-top:4px solid var(--cobalt);
-    max-width:620px;padding-top:1.4rem;margin-bottom:3rem;
+  .fb-card-main h2{font-size:clamp(2.6rem,6vw,5.4rem);text-transform:uppercase}
+  .fb-card .big{
+    font-size:clamp(1.5rem,2.6vw,2.4rem);
+    font-stretch:118%;font-weight:800;letter-spacing:-0.01em;line-height:1.05;
+    margin-bottom:.45rem;
   }
-  .fb-cred .org{font-weight:800;font-stretch:112%;font-size:1.08rem;margin-bottom:.5rem}
-  .fb-cred q{font-style:italic;font-size:1.05rem;color:rgba(255,255,255,.82)}
+  .fb-card .small{font-size:1rem;font-weight:500}
+  .fb-card-white{background:var(--white);color:var(--black)}
+  .fb-card-white .small b{color:var(--cobalt);font-weight:700}
+  .fb-card-line{border:2px solid var(--white)}
+  .fb-card-line .small{color:var(--cobalt-soft);font-weight:600}
+  .fb-card-award{grid-column:1/-1;border:2px solid var(--cobalt-soft)}
+  .fb-card-award .org{font-weight:800;font-stretch:112%;font-size:1.05rem;margin-bottom:.45rem}
+  .fb-card-award q{font-style:italic;font-size:1rem;color:rgba(255,255,255,.82)}
   .fb-links{display:flex;gap:2.4rem;flex-wrap:wrap;margin-bottom:3rem}
   .fb-links a{
     font-size:clamp(1.3rem,2.4vw,1.9rem);font-weight:800;font-stretch:118%;
@@ -354,6 +377,26 @@
     .times-grid,.foot-grid{grid-template-columns:1fr}
     .msg-media .play{width:62px;height:62px}
     .msg-media .play::after{border-left-width:16px;border-top-width:10px;border-bottom-width:10px}
+    .fb-cards{grid-template-columns:1fr}
+    .fb-card-main{grid-row:auto;min-height:0;padding-top:3.4rem}
+  }
+  /* mobile density pass */
+  @media (max-width:640px){
+    .door{padding:4.2rem 7vw}
+    .door p{font-size:1.05rem;margin-bottom:1.9rem}
+    .door-light figure.duo{margin-top:2.4rem}
+    .message{padding:5rem 4vw}
+    .msg-body p{margin-bottom:1.4rem}
+    .breather{height:62svh;min-height:380px}
+    .breather .still{padding-bottom:2.6rem}
+    .foodbank{padding:5.5rem 4vw 5rem}
+    .fb-cards{gap:1.1rem;margin-bottom:2.6rem}
+    .fb-card{padding:1.7rem 1.4rem}
+    .fb-links{gap:1.6rem;margin-bottom:2.4rem}
+    .times{padding:5.5rem 4vw 4.5rem}
+    .times h2{margin-bottom:2.4rem}
+    .times-grid{gap:2.2rem;padding-top:2.2rem}
+    .pastor{padding:5.5rem 4vw}
   }
 </style>
 <noscript><style>.line > span{transform:none}</style></noscript>
@@ -404,8 +447,8 @@
     <div class="door door-light">
       <span class="rule" aria-hidden="true"></span>
       <h2 class="disp">New here?</h2>
-      <p>Come as you are — jeans are fine and kids are everywhere. Sunday School at 9:45, worship at 11, and someone at the door who's glad you came.</p>
-      <div><a class="btn btn-cobalt" href="#times">Plan your visit</a></div>
+      <p>Come as you are — jeans fine, kids everywhere.<br>Sunday School 9:45 · worship at 11.</p>
+      <div><a class="btn btn-cobalt" href="#times" title="Someone at the door will be glad you came">Plan your visit</a></div>
       <figure class="duo">
         <img src="assets/Photo-of-church-outside-1-1024x768.jpg" alt="The brick church building and steeple of First Baptist Crandall under a clear sky">
       </figure>
@@ -440,17 +483,37 @@
     </div>
   </section>
 
-  <!-- 4 · FOOD BANK -->
+  <!-- 4 · BREATHER — Video: Mixkit free license (white clouds drifting across a clear blue sky) -->
+  <section class="breather" aria-label="Be still, and know — Psalm 46:10">
+    <video autoplay muted loop playsinline preload="metadata" aria-hidden="true"
+           src="https://assets.mixkit.co/videos/51102/51102-720.mp4"></video>
+    <span class="scrim" aria-hidden="true"></span>
+    <div class="still">
+      <p class="disp">Be still, and know.</p>
+      <cite>Psalm 46:10</cite>
+    </div>
+  </section>
+
+  <!-- 5 · FOOD BANK -->
   <section class="foodbank" id="foodbank" aria-label="Janis Evans Memorial Food Bank">
     <div class="foodbank-inner">
-      <p class="fb-lede">The <em>Janis Evans Memorial Food Bank</em> — free groceries for anyone in Kaufman County who needs them.</p>
-      <h2 class="fb-stat disp">2nd &amp; 4th<br>Saturdays</h2>
-      <p class="fb-facts">
-        <span>10 AM–12 PM</span><span>Free groceries</span><span>No paperwork</span><span>Everyone welcome</span>
-      </p>
-      <div class="fb-cred">
-        <p class="org">North Texas Food Bank · 2024 Emerging Partner of the Year, Kaufman County</p>
-        <q>Their volunteers consistently greet community members warmly.</q>
+      <p class="fb-kicker"><em>Janis Evans Memorial Food Bank</em></p>
+      <div class="fb-cards">
+        <div class="fb-card fb-card-main">
+          <h2 class="disp">2nd &amp; 4th<br>Saturdays</h2>
+        </div>
+        <div class="fb-card fb-card-white">
+          <p class="big disp-md">10 AM–12</p>
+          <p class="small"><b>in the gym</b></p>
+        </div>
+        <div class="fb-card fb-card-line">
+          <p class="big disp-md">Free groceries</p>
+          <p class="small">No paperwork · everyone welcome</p>
+        </div>
+        <div class="fb-card fb-card-award">
+          <p class="org">North Texas Food Bank · 2024 Emerging Partner of the Year, Kaufman County</p>
+          <q>Their volunteers consistently greet community members warmly.</q>
+        </div>
       </div>
       <nav class="fb-links" aria-label="Food bank actions">
         <a href="#times">Get food</a>
@@ -461,7 +524,7 @@
     </div>
   </section>
 
-  <!-- 5 · TIMES & PLACE -->
+  <!-- 6 · TIMES & PLACE -->
   <section class="times" id="times" aria-label="Times and place">
     <div class="times-inner">
       <h2 class="disp">One address,<br>three open doors.</h2>
@@ -499,7 +562,7 @@
     </div>
   </section>
 
-  <!-- 6 · PASTOR -->
+  <!-- 7 · PASTOR -->
   <section class="pastor" aria-label="A word from our pastor">
     <blockquote>&ldquo;We're a church where nobody walks alone — and <span class="co">nobody in our town goes hungry</span>.&rdquo;</blockquote>
     <cite><b>Nathan Hartfield</b>, Pastor</cite>
@@ -508,7 +571,7 @@
 
 </main>
 
-<!-- 7 · FOOTER -->
+<!-- 8 · FOOTER -->
 <footer>
   <div class="foot-inner">
     <span class="mono inverse" aria-hidden="true">FB<span class="cross"></span>C</span>
@@ -550,6 +613,11 @@
     requestAnimationFrame(function(){
       document.documentElement.classList.add('loaded');
     });
+    var vid = document.querySelector('.breather video');
+    if (vid && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      vid.removeAttribute('autoplay');
+      vid.pause();
+    }
   })();
 </script>
 

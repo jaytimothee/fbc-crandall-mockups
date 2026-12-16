@@ -203,6 +203,28 @@
   .door:hover h2{color:var(--signal)}
   .door .btn{pointer-events:none}
 
+  /* ============ BE STILL — CINEMATIC BREATHER ============ */
+  .breather{
+    position:relative;height:75svh;min-height:26rem;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    padding:clamp(1.5rem,4vw,3.5rem) clamp(1.25rem,5vw,4rem);
+    overflow:hidden;
+  }
+  .breather video{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    filter:contrast(1.1) saturate(.85) brightness(.85);
+  }
+  .breather-content{position:relative;z-index:2}
+  .breather-title{
+    font-family:var(--display);font-weight:400;
+    font-size:clamp(2.5rem,5vw,4rem);line-height:.95;
+    text-transform:uppercase;letter-spacing:.02em;color:var(--bone);
+  }
+  .breather-sub{
+    margin-top:.6rem;font-size:.9rem;font-weight:500;
+    letter-spacing:.06em;color:rgba(244,242,237,.88);
+  }
+
   /* ============ LATEST MESSAGE ============ */
   .message{
     background:var(--graphite);
@@ -242,9 +264,28 @@
     margin-bottom:2rem;
   }
   .chapter h2 em{font-style:normal;color:var(--signal)}
-  .chapter .lede{
-    font-size:clamp(1.05rem,1.6vw,1.25rem);line-height:1.7;
-    max-width:44rem;color:var(--bone);margin-bottom:2.75rem;
+  .chapter .kicker{
+    font-size:.78rem;font-weight:600;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--signal);margin-bottom:1.1rem;
+  }
+  /* graphite info cards — this concept's card language */
+  .info-cards{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;
+    max-width:52rem;margin-bottom:2.5rem;
+  }
+  .info-card{
+    background:var(--graphite);
+    border:1px solid rgba(244,242,237,.15);
+    padding:1.4rem 1.5rem;
+  }
+  .info-card .label{
+    font-size:.72rem;font-weight:600;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--signal);margin-bottom:.6rem;
+  }
+  .info-card .line{
+    font-family:var(--display);font-weight:400;
+    font-size:clamp(1.25rem,1.9vw,1.6rem);line-height:1.15;
+    text-transform:uppercase;color:var(--bone);
   }
   .laurel{
     border-top:1px solid rgba(244,242,237,.3);
@@ -259,8 +300,7 @@
   .laurel blockquote{
     font-size:1rem;font-style:italic;color:rgba(244,242,237,.88);
   }
-  .chapter-actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-bottom:2.25rem}
-  .honest{font-size:.9rem;color:rgba(244,242,237,.68);font-style:italic}
+  .chapter-actions{display:flex;flex-wrap:wrap;gap:.9rem}
 
   /* ============ TIMES & PLACE ============ */
   .times{padding:clamp(4rem,9vw,7rem) clamp(1.25rem,5vw,4rem)}
@@ -343,6 +383,18 @@
     margin-top:3rem;font-size:.8rem;letter-spacing:.06em;
     color:rgba(244,242,237,.55);
   }
+
+  /* ============ MOBILE DENSITY PASS ============ */
+  @media (max-width:640px){
+    .info-cards{grid-template-columns:1fr;gap:1.25rem;margin-bottom:2.25rem}
+    .info-card{padding:1.5rem 1.4rem}
+    .door{min-height:62vh}
+    .door p{font-size:.95rem;margin-bottom:1.25rem}
+    .chapter{padding-top:4.5rem;padding-bottom:4.5rem}
+    .laurel .cred{line-height:1.7}
+    .breather{min-height:24rem}
+    .slot{padding-top:2rem;padding-bottom:2rem}
+  }
 </style>
 </head>
 <body>
@@ -400,7 +452,7 @@
       </div>
       <div class="door-content">
         <h2>New here?</h2>
-        <p>Come as you are. Service is an hour. Kids have their own thing Wednesdays.</p>
+        <p>Come as you are.<br>Service is an hour.</p>
         <span class="btn btn-solid">Plan your visit</span>
       </div>
     </a>
@@ -410,17 +462,28 @@
       </div>
       <div class="door-content">
         <h2>Need groceries?</h2>
-        <p>2nd &amp; 4th Saturdays, 10–12. Free. No questions.</p>
+        <p>2nd &amp; 4th Saturdays, 10–12.<br>Free. No questions.</p>
         <span class="btn btn-ghost">Food bank</span>
       </div>
     </a>
+  </section>
+
+  <!-- BE STILL — cinematic breather. Video: Mixkit free license -->
+  <section class="breather scrim" aria-label="Be still">
+    <video id="breather-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1">
+      <source src="https://assets.mixkit.co/videos/6850/6850-720.mp4" type="video/mp4">
+    </video>
+    <div class="breather-content">
+      <p class="breather-title">Be still</p>
+      <p class="breather-sub">Psalm 46:10 · Sundays at 11</p>
+    </div>
   </section>
 
   <!-- LATEST MESSAGE -->
   <section class="message" id="messages" aria-label="Latest message">
     <a class="thumb-link" href="https://www.youtube.com/@FirstBaptistChurchCrandall">
       <div class="thumb grade">
-        <img src="https://img.youtube.com/vi/C2MZESNfXkY/maxresdefault.jpg" alt="Still frame from the latest First Baptist Crandall sermon on YouTube" loading="lazy">
+        <img src="https://img.youtube.com/vi/C2MZESNfXkY/maxresdefault.jpg" alt="Still frame from the latest First Baptist Crandall sermon on YouTube">
       </div>
     </a>
     <div>
@@ -437,8 +500,22 @@
     </div>
     <div class="veil" aria-hidden="true"></div>
     <div class="chapter-content">
+      <p class="kicker">Janis Evans Memorial Food Bank</p>
       <h2>The table <em>is set</em></h2>
-      <p class="lede">Every 2nd &amp; 4th Saturday morning, our gym becomes a market. Free groceries from 10 to 12 — no paperwork, no questions, everyone welcome. The Janis Evans Memorial Food Bank is not a side project of this church. It is this church, with the other door open.</p>
+      <div class="info-cards">
+        <div class="info-card">
+          <p class="label">When</p>
+          <p class="line">2nd &amp; 4th Saturdays</p>
+        </div>
+        <div class="info-card">
+          <p class="label">Where</p>
+          <p class="line">10–12 · In the gym</p>
+        </div>
+        <div class="info-card">
+          <p class="label">Who</p>
+          <p class="line">Free · No paperwork · Everyone</p>
+        </div>
+      </div>
       <div class="laurel">
         <p class="cred">North Texas Food Bank · 2024 Emerging Partner of the Year · Kaufman County</p>
         <blockquote>&ldquo;Their volunteers consistently greet community members warmly.&rdquo;</blockquote>
@@ -448,7 +525,6 @@
         <a class="btn btn-ghost" href="tel:+19724723966" title="Calls the church — online volunteer signup comes with the real build">Volunteer</a>
         <a class="btn btn-ghost" href="tel:+19724723966" title="Calls the church — online giving comes with the real build">Give</a>
       </div>
-      <p class="honest">Named for Janis Evans — her story belongs here, and it&rsquo;s coming.</p>
     </div>
   </section>
 
@@ -503,6 +579,13 @@
   const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
   window.addEventListener('scroll', onScroll, {passive: true});
   onScroll();
+
+  // Respect prefers-reduced-motion: hold the breather video on its first frame
+  const breatherVideo = document.getElementById('breather-video');
+  if (breatherVideo && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    breatherVideo.removeAttribute('autoplay');
+    breatherVideo.pause();
+  }
 </script>
 
 </body>
